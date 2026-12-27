@@ -2122,6 +2122,14 @@
       showStatus('Cleared saved gallery entries.');
     }
 
+    function saveEntriesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedEntries));
+      } catch (err) {
+        console.warn('Could not save entries to localStorage:', err);
+      }
+    }
+
     function resetFormDefaults() {
       const setVal = (id, v) => {
         const el = document.getElementById(id);
