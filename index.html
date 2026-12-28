@@ -203,20 +203,20 @@
           <!-- 0. DATE & TEAM NAME -->
           <section class="space-y-3.5">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#0D9488] text-white text-xs font-extrabold">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#16A34A] text-white text-xs font-extrabold">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <rect x="3" y="4" width="18" height="18" rx="4" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
               </span>
-              <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Quiz Night Details</h2>
+              <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Date</h2>
             </div>
 
             <div class="grid grid-cols-1 gap-3">
               <!-- Date Input Card -->
-              <div class="relative rounded-[28px] bg-[#F0FDFA] border border-[#99F6E4] shadow-[0_8px_24px_rgba(13,148,136,0.12)] p-5 sm:p-6 flex flex-col gap-1.5">
-                <label for="form-date" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Date</label>
+              <div class="relative rounded-[28px] bg-[#F0FDF4] border border-[#BBF7D0] shadow-[0_8px_24px_rgba(22,163,74,0.12)] p-5 sm:p-6 flex flex-col gap-1.5">
+                <label for="form-date" class="text-[11px] font-extrabold uppercase tracking-wider text-[#15803D]">Date</label>
                 <input type="date" id="form-date" required value=""
-                       class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#0F766E] tabular-nums focus:outline-none border-b-2 border-[#5EEAD4] focus:border-[#0D9488] py-0.5 transition cursor-pointer leading-snug" />
+                       class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#14532D] tabular-nums focus:outline-none border-b-2 border-[#86EFAC] focus:border-[#16A34A] py-0.5 transition cursor-pointer leading-snug" />
               </div>
             </div>
           </section>
@@ -227,30 +227,35 @@
           <section class="space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#2563EB] text-white text-xs font-extrabold">1</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#0D9488] text-white text-xs font-extrabold">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
                 <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Team</h2>
               </div>
             </div>
 
             <!-- Team Name & Members Card -->
-            <div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[28px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-5">
+            <div class="bg-[#F0FDFA] border border-[#99F6E4] rounded-[28px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(13,148,136,0.12)] space-y-5">
               <!-- Team Name Input -->
               <div class="flex flex-col gap-1.5">
-                <label for="form-team-name" class="text-[11px] font-extrabold uppercase tracking-wider text-[#1D4ED8]">Team Name</label>
+                <label for="form-team-name" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Team Name</label>
                 <textarea id="form-team-name" required rows="1" placeholder="Enter Team Name"
                           oninput="autoResizeTeamName(this)"
                           onkeydown="if (event.key === 'Enter') { event.preventDefault(); }"
                           style="height: 2rem;"
-                          class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#1E3A8A] placeholder-[#60A5FA] focus:outline-none border-b-2 border-[#93C5FD] focus:border-[#2563EB] py-0.5 transition resize-none overflow-hidden leading-snug"></textarea>
+                          class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#0F766E] placeholder-[#2DD4BF] focus:outline-none border-b-2 border-[#5EEAD4] focus:border-[#0D9488] py-0.5 transition resize-none overflow-hidden leading-snug"></textarea>
               </div>
 
-              <hr class="border-[#BFDBFE]" />
+              <hr class="border-[#99F6E4]" />
 
               <!-- Team Members -->
               <div class="space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#1D4ED8]">Team Members</h3>
-                  <span id="squad-count-pill" class="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-extrabold text-[#1D4ED8] tabular-nums shadow-sm">0 members</span>
+                  <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Team Members</h3>
+                  <span id="squad-count-pill" class="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-extrabold text-[#0F766E] tabular-nums shadow-sm">0 members</span>
                 </div>
 
                 <!-- Quick Regular Member Toggle Chips -->
@@ -261,9 +266,9 @@
                   <input type="text" id="new-member-input"
                          onkeydown="if (event.key === 'Enter') { event.preventDefault(); addNewMember(); }"
                          placeholder="Add a new member name..."
-                         class="flex-1 min-w-0 rounded-full bg-white border border-[#93C5FD] px-5 py-3 text-sm font-medium text-[#1E2022] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-inset focus:ring-[#2563EB]/40" />
+                         class="flex-1 min-w-0 rounded-full bg-white border border-[#5EEAD4] px-5 py-3 text-sm font-medium text-[#1E2022] focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-inset focus:ring-[#0D9488]/40" />
                   <button type="button" onclick="addNewMember()"
-                          class="px-5 py-3 rounded-full text-sm font-extrabold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm cursor-pointer shrink-0">
+                          class="px-5 py-3 rounded-full text-sm font-extrabold bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-sm cursor-pointer shrink-0">
                     Add
                   </button>
                 </div>
@@ -279,15 +284,25 @@
           <!-- 3. TONIGHT'S THEMES -->
           <section class="space-y-3.5">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#7C3AED] text-white text-xs font-extrabold">2</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#2563EB] text-white text-xs font-extrabold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
               <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Themes</h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-3">
-              <!-- Table Round Theme Marquee -->
-              <div class="relative rounded-[28px] bg-[#ECFDF5] border border-[#A7F3D0] shadow-[0_8px_24px_rgba(5,150,105,0.12)] p-5 sm:p-6 flex flex-col gap-1.5">
+            <!-- Unified Themes Card -->
+            <div class="bg-[#F3FAFF] border border-[#BFDBFE] rounded-[28px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-5">
+              <!-- Table Round Theme -->
+              <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#047857]">Table Round</span>
+                  <label for="form-table-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#047857]">Table Round</label>
                   <svg class="w-5 h-5 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M2 9h20l-2 3H4L2 9z" />
                     <path d="M5 12v8" />
@@ -300,11 +315,13 @@
                        class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#064E3B] placeholder-[#34D399] focus:outline-none border-b-2 border-[#6EE7B7] focus:border-[#059669] py-0.5 transition" />
               </div>
 
-              <!-- Music Round Theme Marquee -->
-              <div class="relative rounded-[28px] bg-[#FFF7ED] border border-[#FED7AA] shadow-[0_8px_24px_rgba(234,88,12,0.12)] p-5 sm:p-6 flex flex-col gap-1.5">
+              <hr class="border-[#BFDBFE]" />
+
+              <!-- Music Round Theme -->
+              <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">Music Round</span>
-                  <svg class="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <label for="form-music-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">Music Round</label>
+                  <svg class="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
                   </svg>
                 </div>
@@ -312,10 +329,12 @@
                        class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#7C2D12] placeholder-[#FB923C] focus:outline-none border-b-2 border-[#FDBA74] focus:border-[#EA580C] py-0.5 transition" />
               </div>
 
-              <!-- Wipeout Round Theme Marquee -->
-              <div class="relative rounded-[28px] bg-[#FEF2F2] border border-[#FECACA] shadow-[0_8px_24px_rgba(220,38,38,0.10)] p-5 sm:p-6 flex flex-col gap-1.5">
+              <hr class="border-[#BFDBFE]" />
+
+              <!-- Wipeout Round Theme -->
+              <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#BE123C]">Wipeout Round</span>
+                  <label for="form-wipeout-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#BE123C]">Wipeout Round</label>
                   <svg class="w-5 h-5 text-[#E11D48]" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2l2.4 5.2L20 5l-2.6 5.4L22 13l-5.6 1.2L17 20l-5-3.4L7 20l.6-5.8L2 13l4.6-2.6L4 5l5.6 2.2L12 2z" />
                   </svg>
@@ -410,7 +429,7 @@
               <div class="flex items-center gap-2.5">
                 <span class="text-sm sm:text-base font-extrabold text-[#B45309]">Heads / Tails</span>
               </div>
-              <svg class="w-5 h-5 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-6 h-6 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="9" cy="12" r="6" />
                 <path d="M15 6.3a6 6 0 1 1 0 11.4" />
                 <path d="M9 9.5v5" />
@@ -615,7 +634,7 @@
         <!-- TAB: PART 3 (R3, BONUS, WIPEOUT Q3) -->
         <div id="tab-panel-part3" class="tab-panel hidden space-y-5">
           <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#EAB308] text-[#422006] text-xs font-extrabold">3</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#EAB308] text-white text-xs font-extrabold">3</span>
             <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Part 3</h2>
           </div>
 
@@ -1704,8 +1723,8 @@
         container.innerHTML = `
           <div class="w-full flex flex-col items-center gap-2">
             <span class="text-xs font-medium text-[#7A7E85]">No flips recorded yet</span>
-            <span class="text-[20px] font-bold text-[#92400E]/80 tabular-nums">
-              Odds of winning: —
+            <span class="text-[16px] font-bold text-[#92400E]/80 tabular-nums">
+              Odds: —
             </span>
           </div>
         `;
@@ -1722,8 +1741,8 @@
       container.innerHTML = `
         <div class="w-full flex flex-col items-center gap-2">
           <div class="flex flex-wrap items-center justify-center gap-2">${coinsHtml}</div>
-          <span class="text-[20px] font-bold text-[#92400E]/80 tabular-nums">
-            Odds of winning: 1 in ${denom.toLocaleString()} (${pctStr})
+          <span class="text-[16px] font-bold text-[#92400E]/80 tabular-nums">
+            Odds: 1 in ${denom.toLocaleString()} (${pctStr})
           </span>
         </div>
       `;
@@ -2005,7 +2024,7 @@
       const roundThemes = {
         r1: { label: 'text-[#1D4ED8]', val: 'text-[#1E3A8A]', bar: 'bg-[#93C5FD]', barFull: 'bg-[#1D4ED8]' },
         r2: { label: 'text-[#15803D]', val: 'text-[#14532D]', bar: 'bg-[#86EFAC]', barFull: 'bg-[#15803D]' },
-        r3: { label: 'text-[#A16207]', val: 'text-[#713F12]', bar: 'bg-[#FEF08A]', barFull: 'bg-[#CA8A04]' },
+        r3: { label: 'text-[#A16207]', val: 'text-[#713F12]', bar: 'bg-[#FEF08A]', barFull: 'bg-[#EAB308]' },
         r4: { label: 'text-[#C2410C]', val: 'text-[#7C2D12]', bar: 'bg-[#FDBA74]', barFull: 'bg-[#C2410C]' },
       };
 
