@@ -1490,7 +1490,7 @@
       membersInput.value = sortMembersAlpha(current).join(', ');
       renderQuickMemberChips();
       updateDockProgress();
-      saveDraftToStorage();
+      //saveDraftToStorage();
     }
 
     function addNewMember() {
@@ -1514,7 +1514,7 @@
       addInput.value = '';
       renderQuickMemberChips();
       updateDockProgress();
-      saveDraftToStorage();
+      //saveDraftToStorage();
     }
 
     const MEMBER_BADGE_ACTIVE = 'bg-[#FDE047] text-[#422006]';
@@ -2425,7 +2425,7 @@
         overallGrade
       };
       updateDockProgress();
-      saveDraftToStorage();
+      //saveDraftToStorage();
     }
 
     function renderSummaryTab() {
@@ -2595,7 +2595,7 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', () => {
           updateDockProgress();
-          saveDraftToStorage();
+          //saveDraftToStorage();
         });
       });
       switchTab('prelim');
