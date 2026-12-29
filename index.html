@@ -68,6 +68,17 @@
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
+    .m3-morph {
+      transition:
+        border-radius 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: border-radius, width, transform;
+    }
     button:active {
       transform: scale(0.95);
     }
@@ -88,6 +99,26 @@
       background-size: 320% 320%;
       animation: bannerGradientShift 20s ease infinite;
     }
+    @keyframes heroFloatA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(8px, -10px) rotate(12deg) scale(1.06); }
+    }
+    @keyframes heroFloatB {
+      0%, 100% { transform: translate(0, 0) rotate(-14deg) scale(1); }
+      50% { transform: translate(-10px, 8px) rotate(-4deg) scale(0.95); }
+    }
+    .hero-float-a {
+      animation: heroFloatA 9s ease-in-out infinite;
+    }
+    .hero-float-b {
+      animation: heroFloatB 11s ease-in-out infinite;
+    }
+    .hero-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+    }
     @keyframes scorePop {
       0% { transform: scale(1); }
       40% { transform: scale(1.18); }
@@ -106,6 +137,25 @@
     .wipeout-pop {
       animation: wipeoutPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    @keyframes cardShimmerSweep {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      45%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .card-shimmer-100::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 5;
+      animation: cardShimmerSweep 3.2s ease-in-out infinite;
+    }
     /* Hide scrollbars on horizontal tab strip while keeping scrollability */
     .no-scrollbar {
       -ms-overflow-style: none;
@@ -113,6 +163,46 @@
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
+    }
+    /* M3 Expressive Spring Motion: Tab panels, Bonus accordion & sliding indicator pill */
+    @keyframes tabPanelSpringIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .tab-panel-enter {
+      animation: tabPanelSpringIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .bonus-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: -1rem;
+      transition:
+        grid-template-rows 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.24s ease,
+        margin-top 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bonus-accordion.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0;
+    }
+    .bonus-accordion-inner {
+      overflow: hidden;
+    }
+    #tab-active-pill {
+      transition:
+        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.28s ease,
+        box-shadow 0.28s ease;
+      will-change: transform, width;
     }
   </style>
 </head>
@@ -134,6 +224,15 @@
 
       <!-- 1. MATERIAL 3 EXPRESSIVE HEADER BANNER -->
       <header class="animated-header-gradient relative overflow-hidden sm:rounded-[32px] px-5 py-7 sm:px-8 sm:py-9 shadow-[0_12px_36px_rgba(79,70,229,0.28)] flex items-center justify-center">
+        <!-- Subtle M3 Expressive Dot Grid & Drifting Geometric Shapes -->
+        <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <svg class="hero-float-a absolute -left-8 -top-10 w-36 h-36 sm:w-44 sm:h-44 text-white/15 pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <path d="M50 4c6 0 10.5 7 16.2 8.9 5.8 1.9 13.7-1.1 18.5 2.4 4.9 3.5 4.4 12 8 16.9 3.5 4.8 11.4 6.9 13.3 12.7 1.9 5.7-3.4 12.2-3.4 18.2s5.3 12.5 3.4 18.2c-1.9 5.8-9.8 7.9-13.3 12.7-3.6 4.9-3.1 13.4-8 16.9-4.8 3.5-12.7.5-18.5 2.4C60.5 111 56 118 50 118s-10.5-7-16.2-8.9c-5.8-1.9-13.7 1.1-18.5-2.4-4.9-3.5-4.4-12-8-16.9-3.5-4.8-11.4-6.9-13.3-12.7-1.9-5.7 3.4-12.2 3.4-18.2S-7.9 46.4-6 40.7c1.9-5.8 9.8-7.9 13.3-12.7 3.6-4.9 3.1-13.4 8-16.9 4.8-3.5 12.7-.5 18.5-2.4C39.5 11 44 4 50 4z" transform="scale(0.8) translate(12, -10)" />
+        </svg>
+        <div class="hero-float-b absolute -right-6 -bottom-10 w-32 h-32 sm:w-40 sm:h-40 rounded-[36px] bg-white/12 border-2 border-white/20 backdrop-blur-[2px] pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-float-a absolute right-14 top-3 w-8 h-8 rounded-full border-2 border-white/30 pointer-events-none hidden sm:block" aria-hidden="true"></div>
+        <div class="hero-float-b absolute left-16 bottom-3 w-6 h-6 rounded-lg bg-white/20 pointer-events-none hidden sm:block" aria-hidden="true"></div>
+
         <!-- Corner Apps Script Setup Icon Button -->
         <button type="button" onclick="openGasModal()"
                 title="Apps Script Setup" aria-label="Apps Script Setup"
@@ -158,37 +257,38 @@
       <!-- STICKY TAB NAVIGATION BAR                                 -->
       <!-- ========================================================= -->
       <nav aria-label="Scorecard sections" class="sticky top-0 z-30 mt-3 sm:mt-4 px-3 sm:px-0">
-        <div class="bg-white/95 backdrop-blur-md border-2 border-[#E0E7FF] shadow-md rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <div id="tab-nav-strip" class="relative bg-white/95 backdrop-blur-md border-2 border-[#E0E7FF] shadow-md rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div id="tab-active-pill" aria-hidden="true" class="absolute top-1.5 bottom-1.5 left-0 rounded-full pointer-events-none shadow-sm opacity-0"></div>
           <button type="button" data-tab="prelim" onclick="switchTab('prelim')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Setup
           </button>
           <button type="button" data-tab="part1" onclick="switchTab('part1')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Part 1
           </button>
           <button type="button" data-tab="part2" onclick="switchTab('part2')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Part 2
           </button>
           <button type="button" data-tab="part3" onclick="switchTab('part3')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Part 3
           </button>
           <button type="button" data-tab="part4" onclick="switchTab('part4')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Part 4
           </button>
           <button type="button" data-tab="summary" onclick="switchTab('summary')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Review
           </button>
           <button type="button" data-tab="summary-card" onclick="switchTab('summary-card')"
-                  class="tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+                  class="tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200">
             Summary
           </button>
           <button type="button" data-tab="ledger" onclick="switchTab('ledger')"
-                  class="hidden tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1.5">
+                  class="hidden tab-btn relative z-10 px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors duration-200 inline-flex items-center gap-1.5">
             <span>Gallery</span>
             <span id="tab-ledger-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums bg-[#ECEEF1] text-[#45494F]">0</span>
           </button>
@@ -214,14 +314,12 @@
             <div class="grid grid-cols-1 gap-3">
               <!-- Date Input Card -->
               <div class="relative rounded-[28px] bg-[#F0FDF4] border border-[#BBF7D0] shadow-[0_8px_24px_rgba(22,163,74,0.12)] p-5 sm:p-6 flex flex-col gap-1.5">
-                <label for="form-date" class="text-[11px] font-extrabold uppercase tracking-wider text-[#15803D]">Date</label>
+                <label for="form-date" class="text-sm sm:text-base font-extrabold text-[#15803D]">Date</label>
                 <input type="date" id="form-date" required value=""
                        class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#14532D] tabular-nums focus:outline-none border-b-2 border-[#86EFAC] focus:border-[#16A34A] py-0.5 transition cursor-pointer leading-snug" />
               </div>
             </div>
           </section>
-
-          <hr class="border-[#D5D8DD]" />
 
           <!-- 2. THE SQUAD ROSTER VISUAL BAND -->
           <section class="space-y-3.5">
@@ -241,7 +339,7 @@
             <div class="bg-[#F0FDFA] border border-[#99F6E4] rounded-[28px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(13,148,136,0.12)] space-y-5">
               <!-- Team Name Input -->
               <div class="flex flex-col gap-1.5">
-                <label for="form-team-name" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Team Name</label>
+                <label for="form-team-name" class="text-sm sm:text-base font-extrabold text-[#0F766E]">Team Name</label>
                 <textarea id="form-team-name" required rows="1" placeholder="Enter Team Name"
                           oninput="autoResizeTeamName(this)"
                           onkeydown="if (event.key === 'Enter') { event.preventDefault(); }"
@@ -249,12 +347,10 @@
                           class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#0F766E] placeholder-[#2DD4BF] focus:outline-none border-b-2 border-[#5EEAD4] focus:border-[#0D9488] py-0.5 transition resize-none overflow-hidden leading-snug"></textarea>
               </div>
 
-              <hr class="border-[#99F6E4]" />
-
               <!-- Team Members -->
               <div class="space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Team Members</h3>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#0F766E]">Team Members</h3>
                   <span id="squad-count-pill" class="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-extrabold text-[#0F766E] tabular-nums shadow-sm">0 members</span>
                 </div>
 
@@ -279,8 +375,6 @@
             <input type="hidden" id="form-members" value="" />
           </section>
 
-          <hr class="border-[#D5D8DD]" />
-
           <!-- 3. TONIGHT'S THEMES -->
           <section class="space-y-3.5">
             <div class="flex items-center gap-2.5">
@@ -302,8 +396,8 @@
               <!-- Table Round Theme -->
               <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <label for="form-table-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#047857]">Table Round</label>
-                  <svg class="w-5 h-5 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <label for="form-table-theme" class="text-sm sm:text-base font-extrabold text-[#7E22CE]">Table Round</label>
+                  <svg class="w-5 h-5 text-[#9333EA]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M2 9h20l-2 3H4L2 9z" />
                     <path d="M5 12v8" />
                     <path d="M19 12v8" />
@@ -312,15 +406,13 @@
                   </svg>
                 </div>
                 <input type="text" id="form-table-theme" required value="" placeholder="Table theme..."
-                       class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#064E3B] placeholder-[#34D399] focus:outline-none border-b-2 border-[#6EE7B7] focus:border-[#059669] py-0.5 transition" />
+                       class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#581C87] placeholder-[#C084FC] focus:outline-none border-b-2 border-[#D8B4FE] focus:border-[#9333EA] py-0.5 transition" />
               </div>
-
-              <hr class="border-[#BFDBFE]" />
 
               <!-- Music Round Theme -->
               <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <label for="form-music-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">Music Round</label>
+                  <label for="form-music-theme" class="text-sm sm:text-base font-extrabold text-[#C2410C]">Music Round</label>
                   <svg class="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
                   </svg>
@@ -329,12 +421,10 @@
                        class="w-full bg-transparent font-extrabold text-base sm:text-lg text-[#7C2D12] placeholder-[#FB923C] focus:outline-none border-b-2 border-[#FDBA74] focus:border-[#EA580C] py-0.5 transition" />
               </div>
 
-              <hr class="border-[#BFDBFE]" />
-
               <!-- Wipeout Round Theme -->
               <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                  <label for="form-wipeout-theme" class="text-[11px] font-extrabold uppercase tracking-wider text-[#BE123C]">Wipeout Round</label>
+                  <label for="form-wipeout-theme" class="text-sm sm:text-base font-extrabold text-[#BE123C]">Wipeout Round</label>
                   <svg class="w-5 h-5 text-[#E11D48]" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2l2.4 5.2L20 5l-2.6 5.4L22 13l-5.6 1.2L17 20l-5-3.4L7 20l.6-5.8L2 13l4.6-2.6L4 5l5.6 2.2L12 2z" />
                   </svg>
@@ -344,14 +434,6 @@
               </div>
             </div>
           </section>
-
-          <!-- Tab Footer Navigation -->
-          <div class="flex items-center justify-end pt-2">
-            <button type="button" onclick="switchTab('part1', true)"
-                    class="px-6 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white shadow-md cursor-pointer">
-              Next: Part 1 →
-            </button>
-          </div>
         </div>
 
         <!-- TAB: PART 1 (R1, WIPEOUT Q1, BONUS, HEADS/TAILS & H/T PRIZE) -->
@@ -366,11 +448,11 @@
             <div id="bar-r1" class="bar-fill absolute inset-y-0 left-0 bg-[#93C5FD] pointer-events-none" style="width: 0%;"></div>
             <div class="relative z-10 flex items-center justify-between">
               <span id="label-r1" class="text-sm sm:text-base font-extrabold text-[#1D4ED8] transition-colors duration-200">Round 1</span>
-              <span id="rating-r1" class="text-xs font-extrabold uppercase tracking-wider opacity-75 text-[#1E3A8A] transition-colors duration-200">out of 10</span>
+              <span id="rating-r1" class="text-xs font-extrabold uppercase tracking-widest opacity-75 text-[#1E3A8A] transition-colors duration-200">out of 10</span>
             </div>
             <div class="relative z-10 flex items-center justify-center">
               <input type="number" id="form-r1" min="0" max="10" step="0.5" value="0" oninput="recalcFormMetrics()"
-                     class="w-40 text-center font-extrabold text-6xl sm:text-7xl tabular-nums text-[#1E3A8A] bg-transparent focus:outline-none focus:ring-2 focus:ring-[#2563EB] rounded-2xl transition-colors duration-200" />
+                     class="w-44 text-center font-extrabold text-7xl sm:text-8xl tracking-tighter leading-none tabular-nums text-[#1E3A8A] placeholder-[#1E3A8A]/40 bg-transparent focus:outline-none focus:ring-2 focus:ring-[#2563EB] rounded-2xl transition-colors duration-200" />
             </div>
             <!-- Two-row Quick Keypad (5-10 top, 0-4 bottom; tap again for ½) -->
             <div id="keypad-r1" class="relative z-10 flex flex-col gap-2 pt-1"></div>
@@ -384,12 +466,13 @@
               <span class="text-sm sm:text-base font-extrabold text-[#BE185D]">Bonus Marks · Round 1</span>
               <span class="inline-flex items-center gap-2 pointer-events-none">
                 <span id="bonus-pill-1" class="hidden"></span>
-                <svg id="bonus-chevron-1" class="w-4 h-4 text-[#BE185D] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg id="bonus-chevron-1" class="w-4 h-4 text-[#BE185D] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </button>
-            <div id="bonus-points-fields-1" class="relative z-10 hidden grid grid-cols-1 gap-3">
+            <div id="bonus-points-fields-1" class="bonus-accordion relative z-10">
+              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-1" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -408,6 +491,7 @@
                   <button type="button" aria-label="Increase Part 1 Bonus Total" onclick="stepRound('form-bonus-total-1', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
@@ -420,8 +504,6 @@
             </div>
             <div id="wipeout-slot-0" class="relative z-10 flex items-center justify-center py-1"></div>
           </div>
-
-          <hr class="border-[#D5D8DD]" />
 
           <!-- Heads / Tails Coin-Flip Trail -->
           <section class="bg-[#FFFBEB] border border-[#FDE68A] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(217,119,6,0.12)]">
@@ -488,18 +570,6 @@
               </button>
             </div>
           </section>
-
-          <!-- Tab Footer Navigation -->
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="switchTab('prelim', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Setup
-            </button>
-            <button type="button" onclick="switchTab('part2', true)"
-                    class="px-6 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#16A34A] to-[#0D9488] hover:brightness-110 text-white shadow-md cursor-pointer">
-              Next: Part 2 →
-            </button>
-          </div>
         </div>
 
         <!-- TAB: PART 2 (R2, WIPEOUT Q2, BONUS, TABLE ROUND SCORE & TOTAL) -->
@@ -514,11 +584,11 @@
             <div id="bar-r2" class="bar-fill absolute inset-y-0 left-0 bg-[#86EFAC] pointer-events-none" style="width: 0%;"></div>
             <div class="relative z-10 flex items-center justify-between">
               <span id="label-r2" class="text-sm sm:text-base font-extrabold text-[#15803D] transition-colors duration-200">Round 2</span>
-              <span id="rating-r2" class="text-xs font-extrabold uppercase tracking-wider opacity-75 text-[#14532D] transition-colors duration-200">out of 10</span>
+              <span id="rating-r2" class="text-xs font-extrabold uppercase tracking-widest opacity-75 text-[#14532D] transition-colors duration-200">out of 10</span>
             </div>
             <div class="relative z-10 flex items-center justify-center">
               <input type="number" id="form-r2" min="0" max="10" step="0.5" value="0" oninput="recalcFormMetrics()"
-                     class="w-40 text-center font-extrabold text-6xl sm:text-7xl tabular-nums text-[#14532D] bg-transparent focus:outline-none focus:ring-2 focus:ring-[#16A34A] rounded-2xl transition-colors duration-200" />
+                     class="w-44 text-center font-extrabold text-7xl sm:text-8xl tracking-tighter leading-none tabular-nums text-[#14532D] placeholder-[#14532D]/40 bg-transparent focus:outline-none focus:ring-2 focus:ring-[#16A34A] rounded-2xl transition-colors duration-200" />
             </div>
             <!-- Two-row Quick Keypad (5-10 top, 0-4 bottom; tap again for ½) -->
             <div id="keypad-r2" class="relative z-10 flex flex-col gap-2 pt-1"></div>
@@ -532,12 +602,13 @@
               <span class="text-sm sm:text-base font-extrabold text-[#BE185D]">Bonus Marks · Round 2</span>
               <span class="inline-flex items-center gap-2 pointer-events-none">
                 <span id="bonus-pill-2" class="hidden"></span>
-                <svg id="bonus-chevron-2" class="w-4 h-4 text-[#BE185D] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg id="bonus-chevron-2" class="w-4 h-4 text-[#BE185D] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </button>
-            <div id="bonus-points-fields-2" class="relative z-10 hidden grid grid-cols-1 gap-3">
+            <div id="bonus-points-fields-2" class="bonus-accordion relative z-10">
+              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-2" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -556,6 +627,7 @@
                   <button type="button" aria-label="Increase Part 2 Bonus Total" onclick="stepRound('form-bonus-total-2', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
@@ -569,85 +641,74 @@
             <div id="wipeout-slot-1" class="relative z-10 flex items-center justify-center py-1"></div>
           </div>
 
-          <hr class="border-[#D5D8DD]" />
-
           <!-- Table Round: Score & Total -->
-          <section class="relative overflow-hidden bg-[#ECFDF5] border border-[#A7F3D0] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(5,150,105,0.12)]">
-            <div id="table-round-bar" class="bar-fill absolute inset-y-0 left-0 bg-[#A7F3D0]/70 pointer-events-none" style="width: 0%;"></div>
+          <section id="table-round-card" class="relative overflow-hidden bg-[#FAF5FF] border border-[#E9D5FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(147,51,234,0.12)]">
+            <div id="table-round-bar" class="bar-fill absolute inset-y-0 left-0 bg-[#E9D5FF]/70 pointer-events-none" style="width: 0%;"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="text-sm sm:text-base font-extrabold text-[#047857]">Table Round</span>
-              <span id="table-round-pct" class="hidden"></span>
+              <span id="table-round-label" class="text-sm sm:text-base font-extrabold text-[#7E22CE] transition-colors duration-200">Table Round</span>
+              <span id="table-round-pct" class="text-base sm:text-lg font-extrabold tracking-tighter text-[#7E22CE] tabular-nums transition-colors duration-200">0%</span>
             </div>
 
             <div class="relative z-10 grid grid-cols-1 gap-3">
-              <div class="bg-[#D1FAE5] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-table-score" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#065F46] whitespace-nowrap">Score</label>
-                <div class="flex items-center justify-between w-[272px] max-w-full mx-auto sm:mx-0 gap-2">
-                  <button type="button" aria-label="Decrease Table Round Score by 5" onclick="stepRound('form-table-score', -5, 0, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white/80 hover:bg-[#A7F3D0] font-extrabold text-sm text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">−5</button>
-                  <button type="button" aria-label="Decrease Table Round Score by 0.5" onclick="stepRound('form-table-score', -0.5, 0, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">−</button>
-                  <input type="number" id="form-table-score" min="0" step="0.5" value="0" oninput="recalcFormMetrics()"
-                         class="w-16 text-center bg-transparent font-extrabold text-2xl tabular-nums text-[#064E3B] focus:outline-none" />
-                  <button type="button" aria-label="Increase Table Round Score by 0.5" onclick="stepRound('form-table-score', 0.5, 0, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">+</button>
-                  <button type="button" aria-label="Increase Table Round Score by 5" onclick="stepRound('form-table-score', 5, 0, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white/80 hover:bg-[#A7F3D0] font-extrabold text-sm text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">+5</button>
+              <div class="bg-[#F3E8FF] rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="form-table-score" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#6B21A8] whitespace-nowrap">Score</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Table Round Score" onclick="stepRound('form-table-score', -1, 0, 200)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#7E22CE] leading-none shadow-sm cursor-pointer">−</button>
+                    <input type="number" id="form-table-score" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                           class="w-16 text-center bg-transparent font-extrabold text-2xl tabular-nums text-[#581C87] focus:outline-none" />
+                    <button type="button" aria-label="Increase Table Round Score" onclick="stepRound('form-table-score', 1, 0, 200)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#7E22CE] leading-none shadow-sm cursor-pointer">+</button>
+                  </div>
                 </div>
+                <!-- Live-calculating Quick Score Presets (0%, 25%, 50%, 75%, 100%) -->
+                <div id="table-score-presets" class="grid grid-cols-5 gap-1"></div>
               </div>
 
-              <div class="bg-[#D1FAE5] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-table-total" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#065F46] whitespace-nowrap">Total</label>
-                <div class="flex items-center justify-between w-[272px] max-w-full mx-auto sm:mx-0 gap-2">
-                  <button type="button" aria-label="Decrease Table Round Total" onclick="stepRound('form-table-total', -1, 1, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">−</button>
-                  <input type="number" id="form-table-total" min="1" step="1" value="0" oninput="recalcFormMetrics()"
-                         class="w-16 text-center bg-transparent font-extrabold text-2xl tabular-nums text-[#064E3B] focus:outline-none" />
-                  <button type="button" aria-label="Increase Table Round Total" onclick="stepRound('form-table-total', 1, 1, 200)" class="w-11 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#047857] leading-none shadow-sm cursor-pointer shrink-0">+</button>
+              <div class="bg-[#F3E8FF] rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="form-table-total" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#6B21A8] whitespace-nowrap">Total</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Table Round Total" onclick="stepRound('form-table-total', -1, 1, 200)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#7E22CE] leading-none shadow-sm cursor-pointer">−</button>
+                    <input type="number" id="form-table-total" min="1" step="1" value="0" oninput="recalcFormMetrics()"
+                           class="w-16 text-center bg-transparent font-extrabold text-2xl tabular-nums text-[#581C87] focus:outline-none" />
+                    <button type="button" aria-label="Increase Table Round Total" onclick="stepRound('form-table-total', 1, 1, 200)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#7E22CE] leading-none shadow-sm cursor-pointer">+</button>
+                  </div>
                 </div>
-              </div>
-
-              <!-- Quick-pick Total Presets (sets both Total and Score) -->
-              <div class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-0.5">
-                <button type="button" onclick="setTableTotalPreset(20)" data-table-preset="20" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">20</button>
-                <button type="button" onclick="setTableTotalPreset(24)" data-table-preset="24" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">24</button>
-                <button type="button" onclick="setTableTotalPreset(25)" data-table-preset="25" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">25</button>
-                <button type="button" onclick="setTableTotalPreset(28)" data-table-preset="28" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">28</button>
-                <button type="button" onclick="setTableTotalPreset(30)" data-table-preset="30" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">30</button>
-                <button type="button" onclick="setTableTotalPreset(32)" data-table-preset="32" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">32</button>
-                <button type="button" onclick="setTableTotalPreset(36)" data-table-preset="36" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">36</button>
-                <button type="button" onclick="setTableTotalPreset(40)" data-table-preset="40" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">40</button>
-                <button type="button" onclick="setTableTotalPreset(42)" data-table-preset="42" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">42</button>
-                <button type="button" onclick="setTableTotalPreset(48)" data-table-preset="48" class="table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums bg-white text-[#047857] hover:bg-[#A7F3D0] shadow-sm cursor-pointer">48</button>
+                <!-- Quick-pick Total Presets -->
+                <div id="table-total-presets" class="grid grid-cols-5 gap-1">
+                  <button type="button" onclick="setTableTotalPreset(20)" data-table-preset="20" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">20</button>
+                  <button type="button" onclick="setTableTotalPreset(24)" data-table-preset="24" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">24</button>
+                  <button type="button" onclick="setTableTotalPreset(25)" data-table-preset="25" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">25</button>
+                  <button type="button" onclick="setTableTotalPreset(28)" data-table-preset="28" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">28</button>
+                  <button type="button" onclick="setTableTotalPreset(30)" data-table-preset="30" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">30</button>
+                  <button type="button" onclick="setTableTotalPreset(32)" data-table-preset="32" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">32</button>
+                  <button type="button" onclick="setTableTotalPreset(36)" data-table-preset="36" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">36</button>
+                  <button type="button" onclick="setTableTotalPreset(40)" data-table-preset="40" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">40</button>
+                  <button type="button" onclick="setTableTotalPreset(42)" data-table-preset="42" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">42</button>
+                  <button type="button" onclick="setTableTotalPreset(48)" data-table-preset="48" class="table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums bg-white text-[#7E22CE] hover:bg-[#E9D5FF] shadow-sm cursor-pointer">48</button>
+                </div>
               </div>
             </div>
           </section>
-
-          <!-- ACTION BAR -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#D5D8DD]">
-            <button type="button" onclick="switchTab('part1', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Part 1
-            </button>
-            <button type="button" onclick="switchTab('part3', true)"
-                    class="px-6 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#EAB308] to-[#F59E0B] hover:brightness-105 text-[#422006] shadow-md cursor-pointer">
-              Next: Part 3 →
-            </button>
-          </div>
         </div>
 
         <!-- TAB: PART 3 (R3, BONUS, WIPEOUT Q3) -->
         <div id="tab-panel-part3" class="tab-panel hidden space-y-5">
           <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#EAB308] text-white text-xs font-extrabold">3</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#EAB308] text-[#422006] text-xs font-extrabold">3</span>
             <h2 class="font-extrabold text-base sm:text-lg text-[#1E2022]">Part 3</h2>
           </div>
 
-          <!-- Round 3 (Yellow) -->
+          <!-- Round 3 (Gold) -->
           <div id="row-r3" class="relative overflow-hidden flex flex-col gap-4 bg-[#FEFCE8] border border-[#FEF08A] rounded-[28px] p-5 sm:p-6 shadow-[0_8px_24px_rgba(234,179,8,0.14)] transition-colors duration-200">
             <div id="bar-r3" class="bar-fill absolute inset-y-0 left-0 bg-[#FEF08A] pointer-events-none" style="width: 0%;"></div>
             <div class="relative z-10 flex items-center justify-between">
               <span id="label-r3" class="text-sm sm:text-base font-extrabold text-[#A16207] transition-colors duration-200">Round 3</span>
-              <span id="rating-r3" class="text-xs font-extrabold uppercase tracking-wider opacity-75 text-[#713F12] transition-colors duration-200">out of 10</span>
+              <span id="rating-r3" class="text-xs font-extrabold uppercase tracking-widest opacity-75 text-[#713F12] transition-colors duration-200">out of 10</span>
             </div>
             <div class="relative z-10 flex items-center justify-center">
               <input type="number" id="form-r3" min="0" max="10" step="0.5" value="0" oninput="recalcFormMetrics()"
-                     class="w-40 text-center font-extrabold text-6xl sm:text-7xl tabular-nums text-[#713F12] bg-transparent focus:outline-none focus:ring-2 focus:ring-[#EAB308] rounded-2xl transition-colors duration-200" />
+                     class="w-44 text-center font-extrabold text-7xl sm:text-8xl tracking-tighter leading-none tabular-nums text-[#713F12] placeholder-[#713F12]/40 bg-transparent focus:outline-none focus:ring-2 focus:ring-[#EAB308] rounded-2xl transition-colors duration-200" />
             </div>
             <!-- Two-row Quick Keypad (6-10 top, 0-5 bottom; tap again for ½) -->
             <div id="keypad-r3" class="relative z-10 flex flex-col gap-2 pt-1"></div>
@@ -661,12 +722,13 @@
               <span class="text-sm sm:text-base font-extrabold text-[#BE185D]">Bonus Marks · Round 3</span>
               <span class="inline-flex items-center gap-2 pointer-events-none">
                 <span id="bonus-pill-3" class="hidden"></span>
-                <svg id="bonus-chevron-3" class="w-4 h-4 text-[#BE185D] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg id="bonus-chevron-3" class="w-4 h-4 text-[#BE185D] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </button>
-            <div id="bonus-points-fields-3" class="relative z-10 hidden grid grid-cols-1 gap-3">
+            <div id="bonus-points-fields-3" class="bonus-accordion relative z-10">
+              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-3" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -685,6 +747,7 @@
                   <button type="button" aria-label="Increase Part 3 Bonus Total" onclick="stepRound('form-bonus-total-3', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
@@ -697,21 +760,9 @@
             </div>
             <div id="wipeout-slot-2" class="relative z-10 flex items-center justify-center py-1"></div>
           </div>
-
-          <!-- Tab Footer Navigation -->
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="switchTab('part2', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Part 2
-            </button>
-            <button type="button" onclick="switchTab('part4', true)"
-                    class="px-6 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#EA580C] to-[#F97316] hover:brightness-110 text-white shadow-md cursor-pointer">
-              Next: Part 4 →
-            </button>
-          </div>
         </div>
 
-        <!-- TAB: PART 4 (R4, BONUS, WIPEOUT Q4 & PRIZE MONEY) -->
+        <!-- TAB: PART 4 (R4, BONUS, WIPEOUT Q4, QUIZ TOTAL & PRIZE MONEY) -->
         <div id="tab-panel-part4" class="tab-panel hidden space-y-5">
           <div class="flex items-center gap-2.5">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-[#EA580C] text-white text-xs font-extrabold">4</span>
@@ -723,11 +774,11 @@
             <div id="bar-r4" class="bar-fill absolute inset-y-0 left-0 bg-[#FDBA74] pointer-events-none" style="width: 0%;"></div>
             <div class="relative z-10 flex items-center justify-between">
               <span id="label-r4" class="text-sm sm:text-base font-extrabold text-[#C2410C] transition-colors duration-200">Round 4</span>
-              <span id="rating-r4" class="text-xs font-extrabold uppercase tracking-wider opacity-75 text-[#7C2D12] transition-colors duration-200">out of 10</span>
+              <span id="rating-r4" class="text-xs font-extrabold uppercase tracking-widest opacity-75 text-[#7C2D12] transition-colors duration-200">out of 10</span>
             </div>
             <div class="relative z-10 flex items-center justify-center">
               <input type="number" id="form-r4" min="0" max="10" step="0.5" value="0" oninput="recalcFormMetrics()"
-                     class="w-40 text-center font-extrabold text-6xl sm:text-7xl tabular-nums text-[#7C2D12] bg-transparent focus:outline-none focus:ring-2 focus:ring-[#EA580C] rounded-2xl transition-colors duration-200" />
+                     class="w-44 text-center font-extrabold text-7xl sm:text-8xl tracking-tighter leading-none tabular-nums text-[#7C2D12] placeholder-[#7C2D12]/40 bg-transparent focus:outline-none focus:ring-2 focus:ring-[#EA580C] rounded-2xl transition-colors duration-200" />
             </div>
             <!-- Two-row Quick Keypad (6-10 top, 0-5 bottom; tap again for ½) -->
             <div id="keypad-r4" class="relative z-10 flex flex-col gap-2 pt-1"></div>
@@ -741,12 +792,13 @@
               <span class="text-sm sm:text-base font-extrabold text-[#BE185D]">Bonus Marks · Round 4</span>
               <span class="inline-flex items-center gap-2 pointer-events-none">
                 <span id="bonus-pill-4" class="hidden"></span>
-                <svg id="bonus-chevron-4" class="w-4 h-4 text-[#BE185D] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg id="bonus-chevron-4" class="w-4 h-4 text-[#BE185D] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </button>
-            <div id="bonus-points-fields-4" class="relative z-10 hidden grid grid-cols-1 gap-3">
+            <div id="bonus-points-fields-4" class="bonus-accordion relative z-10">
+              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-4" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -765,6 +817,7 @@
                   <button type="button" aria-label="Increase Part 4 Bonus Total" onclick="stepRound('form-bonus-total-4', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
@@ -776,116 +829,92 @@
               <span id="wipeout-hint-3" class="text-xs font-extrabold font-mono uppercase tracking-widest opacity-75 text-[#B91C1C]">????</span>
             </div>
             <div id="wipeout-slot-3" class="relative z-10 flex items-center justify-center py-1"></div>
-            <div id="wipeout-summary-3" class="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-1"></div>
+            <div id="wipeout-summary-3" class="relative z-10 text-center"></div>
           </div>
 
           <!-- Quiz Rounds Total (Score & Percentage) -->
-          <div id="part4-quiz-total-card" class="rounded-[24px] bg-[#F3F4F6] border border-[#D1D5DB] px-5 py-3.5 shadow-sm flex items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#374151]">Quiz Rounds Total</span>
-            <div class="flex items-center gap-2">
-              <span id="part4-quiz-score" class="text-lg sm:text-xl font-extrabold text-[#1F2937] tabular-nums">0 / 44</span>
-              <span id="part4-quiz-pct" class="px-2.5 py-0.5 rounded-full bg-white text-xs font-extrabold text-[#4B5563] tabular-nums shadow-sm">0%</span>
+          <div id="part4-quiz-total-card" class="rounded-[28px] bg-white border border-[#E2E4E8] p-5 sm:p-6 shadow-[0_8px_24px_rgba(30,32,34,0.06)] flex items-center justify-between gap-3">
+            <span class="text-sm sm:text-base font-extrabold text-[#1E2022]">Quiz Rounds Total</span>
+            <div class="flex items-center gap-2.5">
+              <span id="part4-quiz-score" class="text-xl sm:text-2xl font-extrabold text-[#1E2022] tabular-nums">0 / 44</span>
+              <span id="part4-quiz-pct" class="px-3 py-1 rounded-full bg-[#F3F4F6] text-xs font-extrabold text-[#4B5563] tabular-nums">0%</span>
             </div>
           </div>
 
-          <hr class="border-[#D5D8DD]" />
-
-          <!-- Prize Money Section -->
-          <section class="bg-[#F0FDF4] border border-[#BBF7D0] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(22,163,74,0.12)]">
-            <div class="flex items-center justify-between">
-              <span class="text-sm sm:text-base font-extrabold text-[#166534]">Prize Money</span>
-              <span class="text-xs font-extrabold uppercase tracking-wider opacity-75 text-[#15803D]">$$$</span>
+          <!-- Prize Money Breakdown -->
+          <section id="prize-card" class="relative overflow-hidden bg-[#F0FDF4] border border-[#BBF7D0] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(22,163,74,0.12)]">
+            <div class="relative z-10 w-full flex items-center justify-between gap-2 text-left">
+              <span class="text-sm sm:text-base font-extrabold text-[#15803D]">Prize Money</span>
+              <span id="prize-pill" class="px-3 py-1 rounded-full bg-white text-sm font-extrabold text-[#15803D] tabular-nums shadow-sm">$0</span>
             </div>
-
-            <div class="grid grid-cols-1 gap-3">
-              <!-- Heads / Tails Prize -->
-              <div class="bg-[#FEF3C7] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-prize-ht" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#92400E] whitespace-nowrap">Heads / Tails</label>
-                <div class="flex items-center justify-center sm:justify-end gap-2">
-                  <button type="button" aria-label="Decrease Heads/Tails Prize" onclick="stepRound('form-prize-ht', -10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FDE68A] font-extrabold text-xl text-[#92400E] leading-none shadow-sm cursor-pointer">−</button>
-                  <div class="w-24 flex items-center justify-center">
-                    <span class="text-2xl font-extrabold text-[#78350F]">$</span>
-                    <input type="number" id="form-prize-ht" min="0" step="10" value="0" oninput="recalcFormMetrics()"
-                           style="width: 1ch;"
-                           class="text-left bg-transparent font-extrabold text-2xl tabular-nums text-[#78350F] focus:outline-none" />
+            <div id="prize-points-fields" class="relative z-10 grid grid-cols-1 gap-2.5">
+                <!-- H/T Prize -->
+                <div class="bg-[#FEF3C7] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                  <label for="form-prize-ht" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#92400E] whitespace-nowrap">Heads / Tails</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Heads/Tails Prize" onclick="stepRound('form-prize-ht', -10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FDE68A] font-extrabold text-xl text-[#92400E] leading-none shadow-sm cursor-pointer">−</button>
+                    <div class="flex items-center justify-center gap-0.5 text-xl font-extrabold text-[#78350F] tabular-nums min-w-[3.25rem]">
+                      <span>$</span>
+                      <input type="number" id="form-prize-ht" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                             class="text-center bg-transparent font-extrabold text-xl tabular-nums text-[#78350F] focus:outline-none min-w-[1ch]" />
+                    </div>
+                    <button type="button" aria-label="Increase Heads/Tails Prize" onclick="stepRound('form-prize-ht', 10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FDE68A] font-extrabold text-xl text-[#92400E] leading-none shadow-sm cursor-pointer">+</button>
                   </div>
-                  <button type="button" aria-label="Increase Heads/Tails Prize" onclick="stepRound('form-prize-ht', 10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FDE68A] font-extrabold text-xl text-[#92400E] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
-              </div>
-
-              <!-- Team Name Prize -->
-              <div class="bg-[#FFE4E6] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-prize-team" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9F1239] whitespace-nowrap">Team Name</label>
-                <div class="flex items-center justify-center sm:justify-end gap-2">
-                  <button type="button" aria-label="Decrease Team Name Prize" onclick="stepRound('form-prize-team', -10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FECDD3] font-extrabold text-xl text-[#9F1239] leading-none shadow-sm cursor-pointer">−</button>
-                  <div class="w-24 flex items-center justify-center">
-                    <span class="text-2xl font-extrabold text-[#881337]">$</span>
-                    <input type="number" id="form-prize-team" min="0" step="10" value="0" oninput="recalcFormMetrics()"
-                           style="width: 1ch;"
-                           class="text-left bg-transparent font-extrabold text-2xl tabular-nums text-[#881337] focus:outline-none" />
+                <!-- Team Name Prize -->
+                <div class="bg-[#FFE4E6] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                  <label for="form-prize-team" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9F1239] whitespace-nowrap">Team Name</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Team Name Prize" onclick="stepRound('form-prize-team', -10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FECDD3] font-extrabold text-xl text-[#9F1239] leading-none shadow-sm cursor-pointer">−</button>
+                    <div class="flex items-center justify-center gap-0.5 text-xl font-extrabold text-[#881337] tabular-nums min-w-[3.25rem]">
+                      <span>$</span>
+                      <input type="number" id="form-prize-team" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                             class="text-center bg-transparent font-extrabold text-xl tabular-nums text-[#881337] focus:outline-none min-w-[1ch]" />
+                    </div>
+                    <button type="button" aria-label="Increase Team Name Prize" onclick="stepRound('form-prize-team', 10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FECDD3] font-extrabold text-xl text-[#9F1239] leading-none shadow-sm cursor-pointer">+</button>
                   </div>
-                  <button type="button" aria-label="Increase Team Name Prize" onclick="stepRound('form-prize-team', 10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FECDD3] font-extrabold text-xl text-[#9F1239] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
-              </div>
-
-              <!-- Table Round Prize -->
-              <div class="bg-[#D1FAE5] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-prize-table" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#065F46] whitespace-nowrap">Table Round</label>
-                <div class="flex items-center justify-center sm:justify-end gap-2">
-                  <button type="button" aria-label="Decrease Table Round Prize" onclick="stepRound('form-prize-table', -10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#065F46] leading-none shadow-sm cursor-pointer">−</button>
-                  <div class="w-24 flex items-center justify-center">
-                    <span class="text-2xl font-extrabold text-[#064E3B]">$</span>
-                    <input type="number" id="form-prize-table" min="0" step="10" value="0" oninput="recalcFormMetrics()"
-                           style="width: 1ch;"
-                           class="text-left bg-transparent font-extrabold text-2xl tabular-nums text-[#064E3B] focus:outline-none" />
+                <!-- Table Round Prize -->
+                <div class="bg-[#F3E8FF] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                  <label for="form-prize-table" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#6B21A8] whitespace-nowrap">Table Round</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Table Round Prize" onclick="stepRound('form-prize-table', -10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#6B21A8] leading-none shadow-sm cursor-pointer">−</button>
+                    <div class="flex items-center justify-center gap-0.5 text-xl font-extrabold text-[#581C87] tabular-nums min-w-[3.25rem]">
+                      <span>$</span>
+                      <input type="number" id="form-prize-table" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                             class="text-center bg-transparent font-extrabold text-xl tabular-nums text-[#581C87] focus:outline-none min-w-[1ch]" />
+                    </div>
+                    <button type="button" aria-label="Increase Table Round Prize" onclick="stepRound('form-prize-table', 10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#E9D5FF] font-extrabold text-xl text-[#6B21A8] leading-none shadow-sm cursor-pointer">+</button>
                   </div>
-                  <button type="button" aria-label="Increase Table Round Prize" onclick="stepRound('form-prize-table', 10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#A7F3D0] font-extrabold text-xl text-[#065F46] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
-              </div>
-
-              <!-- Other Prize -->
-              <div class="bg-[#EDE9FE] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-prize-other" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#5B21B6] whitespace-nowrap">Other</label>
-                <div class="flex items-center justify-center sm:justify-end gap-2">
-                  <button type="button" aria-label="Decrease Other Prize" onclick="stepRound('form-prize-other', -10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#DDD6FE] font-extrabold text-xl text-[#5B21B6] leading-none shadow-sm cursor-pointer">−</button>
-                  <div class="w-24 flex items-center justify-center">
-                    <span class="text-2xl font-extrabold text-[#4C1D95]">$</span>
-                    <input type="number" id="form-prize-other" min="0" step="10" value="0" oninput="recalcFormMetrics()"
-                           style="width: 1ch;"
-                           class="text-left bg-transparent font-extrabold text-2xl tabular-nums text-[#4C1D95] focus:outline-none" />
+                <!-- Other Prize -->
+                <div class="bg-[#DCFCE7] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                  <label for="form-prize-other" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#15803D] whitespace-nowrap">Other</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Other Prize" onclick="stepRound('form-prize-other', -10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BBF7D0] font-extrabold text-xl text-[#15803D] leading-none shadow-sm cursor-pointer">−</button>
+                    <div class="flex items-center justify-center gap-0.5 text-xl font-extrabold text-[#166534] tabular-nums min-w-[3.25rem]">
+                      <span>$</span>
+                      <input type="number" id="form-prize-other" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                             class="text-center bg-transparent font-extrabold text-xl tabular-nums text-[#166534] focus:outline-none min-w-[1ch]" />
+                    </div>
+                    <button type="button" aria-label="Increase Other Prize" onclick="stepRound('form-prize-other', 10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BBF7D0] font-extrabold text-xl text-[#15803D] leading-none shadow-sm cursor-pointer">+</button>
                   </div>
-                  <button type="button" aria-label="Increase Other Prize" onclick="stepRound('form-prize-other', 10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#DDD6FE] font-extrabold text-xl text-[#5B21B6] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
-              </div>
-
-              <!-- Quiz Rounds Prize -->
-              <div class="bg-[#E0F2FE] rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-                <label for="form-prize-quiz" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#075985] whitespace-nowrap">Quiz Rounds</label>
-                <div class="flex items-center justify-center sm:justify-end gap-2">
-                  <button type="button" aria-label="Decrease Quiz Rounds Prize" onclick="stepRound('form-prize-quiz', -10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BAE6FD] font-extrabold text-xl text-[#075985] leading-none shadow-sm cursor-pointer">−</button>
-                  <div class="w-24 flex items-center justify-center">
-                    <span class="text-2xl font-extrabold text-[#0C4A6E]">$</span>
-                    <input type="number" id="form-prize-quiz" min="0" step="10" value="0" oninput="recalcFormMetrics()"
-                           style="width: 1ch;"
-                           class="text-left bg-transparent font-extrabold text-2xl tabular-nums text-[#0C4A6E] focus:outline-none" />
+                <!-- Quiz Prize -->
+                <div class="bg-[#E0F2FE] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                  <label for="form-prize-quiz" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#075985] whitespace-nowrap">Quiz Rounds</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" aria-label="Decrease Quiz Rounds Prize" onclick="stepRound('form-prize-quiz', -10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BAE6FD] font-extrabold text-xl text-[#075985] leading-none shadow-sm cursor-pointer">−</button>
+                    <div class="flex items-center justify-center gap-0.5 text-xl font-extrabold text-[#0C4A6E] tabular-nums min-w-[3.25rem]">
+                      <span>$</span>
+                      <input type="number" id="form-prize-quiz" min="0" step="1" value="0" oninput="recalcFormMetrics()"
+                             class="text-center bg-transparent font-extrabold text-xl tabular-nums text-[#0C4A6E] focus:outline-none min-w-[1ch]" />
+                    </div>
+                    <button type="button" aria-label="Increase Quiz Rounds Prize" onclick="stepRound('form-prize-quiz', 10, 0, 9999)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BAE6FD] font-extrabold text-xl text-[#075985] leading-none shadow-sm cursor-pointer">+</button>
                   </div>
-                  <button type="button" aria-label="Increase Quiz Rounds Prize" onclick="stepRound('form-prize-quiz', 10, 0, 5000)" class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#BAE6FD] font-extrabold text-xl text-[#075985] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
-              </div>
             </div>
           </section>
-
-          <!-- Tab Footer Navigation -->
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="switchTab('part3', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Part 3
-            </button>
-            <button type="button" onclick="switchTab('summary', true)"
-                    class="px-6 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] hover:brightness-110 text-white shadow-md cursor-pointer">
-              Next: Review →
-            </button>
-          </div>
         </div>
 
         <!-- TAB: REVIEW (LIVE OVERVIEW, RESET & SAVE) -->
@@ -906,9 +935,9 @@
 
           <!-- Themes Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="rounded-[24px] bg-[#ECFDF5] border border-[#6EE7B7]/60 p-4 shadow-sm">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#047857]">Table Theme</p>
-              <p id="sum-table-theme" class="text-sm font-extrabold text-[#064E3B] mt-1 break-words">—</p>
+            <div class="rounded-[24px] bg-[#FAF5FF] border border-[#D8B4FE]/60 p-4 shadow-sm">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#7E22CE]">Table Theme</p>
+              <p id="sum-table-theme" class="text-sm font-extrabold text-[#581C87] mt-1 break-words">—</p>
             </div>
             <div class="rounded-[24px] bg-[#FFF7ED] border border-[#FDBA74]/60 p-4 shadow-sm">
               <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#C2410C]">Music Theme</p>
@@ -922,23 +951,23 @@
 
           <!-- Quiz Rounds & Bonus Summary -->
           <div class="rounded-[28px] bg-white border border-[#E2E4E8] p-5 sm:p-6 shadow-sm space-y-4">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#1E2022]">Quiz Rounds</h3>
+            <h3 class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5C6066]">Quiz Rounds</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="rounded-2xl bg-[#EFF6FF] p-3 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#1D4ED8]">Round 1</p>
-                <p id="sum-r1" class="text-xl font-extrabold text-[#1E3A8A] tabular-nums">0</p>
+              <div class="rounded-2xl bg-[#EFF6FF] p-3.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]/80">Round 1</p>
+                <p id="sum-r1" class="text-3xl font-extrabold tracking-tighter text-[#1E3A8A] tabular-nums leading-none mt-1">0</p>
               </div>
-              <div class="rounded-2xl bg-[#F0FDF4] p-3 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#15803D]">Round 2</p>
-                <p id="sum-r2" class="text-xl font-extrabold text-[#14532D] tabular-nums">0</p>
+              <div class="rounded-2xl bg-[#F0FDF4] p-3.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#15803D]/80">Round 2</p>
+                <p id="sum-r2" class="text-3xl font-extrabold tracking-tighter text-[#14532D] tabular-nums leading-none mt-1">0</p>
               </div>
-              <div class="rounded-2xl bg-[#FEFCE8] p-3 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#A16207]">Round 3</p>
-                <p id="sum-r3" class="text-xl font-extrabold text-[#713F12] tabular-nums">0</p>
+              <div class="rounded-2xl bg-[#FEFCE8] p-3.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#A16207]/80">Round 3</p>
+                <p id="sum-r3" class="text-3xl font-extrabold tracking-tighter text-[#713F12] tabular-nums leading-none mt-1">0</p>
               </div>
-              <div class="rounded-2xl bg-[#FFF7ED] p-3 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#C2410C]">Round 4</p>
-                <p id="sum-r4" class="text-xl font-extrabold text-[#7C2D12] tabular-nums">0</p>
+              <div class="rounded-2xl bg-[#FFF7ED] p-3.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C2410C]/80">Round 4</p>
+                <p id="sum-r4" class="text-3xl font-extrabold tracking-tighter text-[#7C2D12] tabular-nums leading-none mt-1">0</p>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -955,12 +984,12 @@
 
           <!-- Table Round & Heads/Tails -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-[24px] bg-[#ECFDF5] border border-[#6EE7B7]/60 p-4 sm:p-5 shadow-sm flex flex-col justify-center">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#047857]">Table Round</p>
-              <p id="sum-table-score" class="text-2xl font-extrabold text-[#064E3B] tabular-nums mt-0.5">0 / 0</p>
+            <div class="rounded-[24px] bg-[#FAF5FF] border border-[#D8B4FE]/60 p-4 sm:p-5 shadow-sm flex flex-col justify-center">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#7E22CE]/80">Table Round</p>
+              <p id="sum-table-score" class="text-3xl sm:text-4xl font-extrabold tracking-tighter text-[#581C87] tabular-nums leading-none mt-1">0 / 0</p>
             </div>
             <div class="rounded-[24px] bg-[#FFFBEB] border border-[#FCD34D]/60 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#B45309]">Heads / Tails</p>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#B45309]/80">Heads / Tails</p>
               <div id="sum-ht-trail" class="flex flex-wrap items-center gap-1.5 min-h-[28px]"></div>
             </div>
           </div>
@@ -968,8 +997,8 @@
           <!-- Prize Money Breakdown -->
           <div class="rounded-[28px] bg-[#F0FDF4] border border-[#86EFAC]/70 p-5 sm:p-6 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm sm:text-base font-extrabold text-[#166534]">Prize Money</h3>
-              <span id="sum-prize-total" class="px-3.5 py-1 rounded-full text-sm font-extrabold bg-[#16A34A] text-white tabular-nums shadow-sm">$0</span>
+              <h3 class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#166534]">Prize Money</h3>
+              <span id="sum-prize-total" class="px-4 py-1 rounded-full text-base font-extrabold tracking-tighter bg-[#16A34A] text-white tabular-nums shadow-sm">$0</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <div class="rounded-2xl bg-[#FEF3C7] p-2.5 text-center">
@@ -980,9 +1009,9 @@
                 <p class="text-[10px] font-extrabold uppercase text-[#9F1239]">Team</p>
                 <p id="sum-prize-team" class="text-sm font-extrabold text-[#881337] tabular-nums">$0</p>
               </div>
-              <div class="rounded-2xl bg-[#D1FAE5] p-2.5 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#065F46]">Table</p>
-                <p id="sum-prize-table" class="text-sm font-extrabold text-[#064E3B] tabular-nums">$0</p>
+              <div class="rounded-2xl bg-[#F3E8FF] p-2.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase text-[#6B21A8]">Table</p>
+                <p id="sum-prize-table" class="text-sm font-extrabold text-[#581C87] tabular-nums">$0</p>
               </div>
               <div class="rounded-2xl bg-[#EDE9FE] p-2.5 text-center">
                 <p class="text-[10px] font-extrabold uppercase text-[#5B21B6]">Other</p>
@@ -992,24 +1021,6 @@
                 <p class="text-[10px] font-extrabold uppercase text-[#075985]">Quiz</p>
                 <p id="sum-prize-quiz" class="text-sm font-extrabold text-[#0C4A6E] tabular-nums">$0</p>
               </div>
-            </div>
-          </div>
-
-          <!-- ACTION BAR (MOVED FROM PART 4) -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#D5D8DD]">
-            <button type="button" onclick="switchTab('part4', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Part 4
-            </button>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="openResetModal()"
-                      class="px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold text-[#7B3535] bg-[#F2DCDB] hover:bg-[#E6C3C2] cursor-pointer">
-                Reset Poster
-              </button>
-              <button type="submit"
-                      class="px-7 py-3 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white shadow-[0_6px_18px_rgba(79,70,229,0.35)] cursor-pointer">
-                Save &amp; Generate Summary Card
-              </button>
             </div>
           </div>
         </div>
@@ -1023,13 +1034,6 @@
 
           <div id="generated-summary-card" class="bg-white/90 rounded-[28px] border border-[#E2E4E8] p-10 text-center text-sm text-[#79747E]">
             No summary card generated yet. Fill out the scorecard, review your entries in the <strong>Review</strong> tab, and click <strong>Save &amp; Generate Summary Card</strong>.
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="switchTab('summary', true)"
-                    class="px-5 py-2.5 rounded-full text-xs font-bold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer">
-              ← Back: Review
-            </button>
           </div>
         </div>
 
@@ -1067,6 +1071,13 @@
 
   </div>
 
+  <!-- M3 EXPRESSIVE FLOATING BOTTOM ACTION DOCK -->
+  <div id="floating-action-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md pointer-events-none">
+    <div id="floating-action-dock-inner"
+         class="pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-[#E0E7FF] shadow-[0_12px_32px_rgba(30,32,34,0.18)] rounded-full p-2 flex items-center justify-between gap-2">
+    </div>
+  </div>
+
   <!-- GOOGLE APPS SCRIPT SETUP MODAL -->
   <div id="gas-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2022]/40 backdrop-blur-sm">
     <div class="bg-white text-[#1C1B22] rounded-[32px] shadow-2xl w-full max-w-2xl overflow-hidden">
@@ -1099,10 +1110,17 @@
   const data = JSON.parse(e.postData.contents);
   const row = data.row;
 
-  // Auto-increment Quiz Number (Column A) from the previous row
+  // Find the highest Quiz Number currently in Column A (ignores blanks/headers)
   const lastRow = sheet.getLastRow();
-  const prevNum = lastRow > 1 ? Number(sheet.getRange(lastRow, 1).getValue()) : 0;
-  row[0] = Number.isFinite(prevNum) && prevNum > 0 ? prevNum + 1 : 1;
+  let maxNum = 0;
+  if (lastRow > 1) {
+    const colA = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let i = 0; i < colA.length; i++) {
+      const n = Number(colA[i][0]);
+      if (Number.isFinite(n) && n > maxNum) maxNum = n;
+    }
+  }
+  row[0] = maxNum + 1;
 
   sheet.appendRow(row);
   return ContentService
@@ -1182,7 +1200,8 @@
 
     // Reference lookup table for Round 1–4 score ratings
     const ROUND_SCORE_RATINGS = [
-      { min: 0, max: 4.5, label: 'Brutal' },
+      { min: 0, max: 0, label: 'Out of 10' },
+      { min: 0.5, max: 4.5, label: 'Brutal' },
       { min: 5, max: 5.5, label: 'So-so' },
       { min: 6, max: 6.5, label: 'Mediocre' },
       { min: 7, max: 7.5, label: 'Good' },
@@ -1207,50 +1226,184 @@
       wipeoutScore: 0,
       bonusScore: 0,
       bonusTotal: 0,
-      quizScore: 32.5,
+      quizScore: 0,
       quizTotal: 44,
-      quizPct: 73.9,
-      quizPerf: 59.1,
-      quizGrade: 'B-',
-      tablePct: 83.3,
-      tablePerf: 16.7,
-      tableGrade: 'A-',
+      quizPct: 0,
+      quizPerf: 0,
+      quizGrade: 'F',
+      tablePct: 0,
+      tablePerf: 0,
+      tableGrade: 'F',
       totalPrize: 0,
       prizePerf: 0,
-      totalPerf: 75.8,
-      overallGrade: 'B'
+      totalPerf: 0,
+      overallGrade: 'F'
     };
 
     function switchTab(tabId, scrollToTop = false) {
       currentTab = tabId;
       document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('hidden', panel.id !== `tab-panel-${tabId}`);
+        const isTarget = panel.id === `tab-panel-${tabId}`;
+        panel.classList.toggle('hidden', !isTarget);
+        if (isTarget) {
+          panel.classList.remove('tab-panel-enter');
+          void panel.offsetWidth;
+          panel.classList.add('tab-panel-enter');
+        }
       });
 
-      const activeTabColors = {
-        prelim: 'bg-gradient-to-r from-[#0D9488] to-[#2563EB] text-white shadow-sm',
-        part1: 'bg-[#2563EB] text-white shadow-sm',
-        part2: 'bg-[#16A34A] text-white shadow-sm',
-        part3: 'bg-[#EAB308] text-[#422006] shadow-sm',
-        part4: 'bg-[#EA580C] text-white shadow-sm',
-        summary: 'bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white shadow-sm',
-        'summary-card': 'bg-gradient-to-r from-[#0D9488] to-[#2563EB] text-white shadow-sm',
-        ledger: 'bg-[#7C3AED] text-white shadow-sm',
+      const tabColors = {
+        prelim: 'linear-gradient(135deg, #0D9488, #2563EB)',
+        part1: '#2563EB',
+        part2: '#16A34A',
+        part3: '#EAB308',
+        part4: '#EA580C',
+        summary: 'linear-gradient(135deg, #EC4899, #8B5CF6)',
+        'summary-card': 'linear-gradient(135deg, #0D9488, #2563EB)',
+        ledger: '#5C6066',
       };
+
+      const pill = document.getElementById('tab-active-pill');
+      let activeBtn = null;
+
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabId;
-        const hiddenCls = btn.dataset.tab === 'ledger' ? 'hidden ' : '';
-        const baseClass = hiddenCls + 'tab-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1.5 ';
-        btn.className = baseClass + (isActive ? activeTabColors[tabId] : 'text-[#45494F] hover:bg-[#F2F3F5]');
-        btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+        if (isActive) activeBtn = btn;
+        btn.classList.toggle('text-white', isActive && tabId !== 'part3');
+        btn.classList.toggle('text-[#422006]', isActive && tabId === 'part3');
+        btn.classList.toggle('text-[#45494F]', !isActive);
+        btn.classList.toggle('hover:text-[#1E2022]', !isActive);
       });
-      if (tabId === 'summary') {
-        renderSummaryTab();
+
+      if (pill && activeBtn) {
+        pill.style.width = `${activeBtn.offsetWidth}px`;
+        pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+        pill.style.background = tabColors[tabId] || '#2563EB';
+        pill.style.opacity = '1';
       }
 
-      if (scrollToTop) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'summary') renderSummaryTab();
+      renderFloatingDock(tabId);
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getCompletionPercent() {
+      const hasText = id => (document.getElementById(id)?.value || '').trim().length > 0;
+      const hasNum = id => (document.getElementById(id)?.value || '').trim() !== '';
+      const hasPositiveNum = id => (parseFloat(document.getElementById(id)?.value) || 0) > 0;
+
+      // Everything except Bonus Marks (17 tracked items total)
+      const checks = [
+        hasText('form-date'),
+        hasText('form-team-name'),
+        hasText('form-members'),
+        hasText('form-table-theme'),
+        hasText('form-music-theme'),
+        hasText('form-wipeout-theme'),
+        hasNum('form-r1'),
+        hasNum('form-r2'),
+        hasNum('form-r3'),
+        hasNum('form-r4'),
+        formWipeoutState[0] !== '?',
+        formWipeoutState[1] !== '?',
+        formWipeoutState[2] !== '?',
+        formWipeoutState[3] !== '?',
+        hasPositiveNum('form-table-total'),
+        hasNum('form-table-score') && hasPositiveNum('form-table-total'),
+        hasText('form-ht-result'),
+      ];
+
+      const done = checks.filter(Boolean).length;
+      return Math.round((done / checks.length) * 100);
+    }
+
+    function updateDockProgress() {
+      const pctEl = document.getElementById('dock-progress-pct');
+      if (pctEl) {
+        pctEl.textContent = `${getCompletionPercent()}%`;
       }
+    }
+
+    function renderFloatingDock(tabId) {
+      const dock = document.getElementById('floating-action-dock-inner');
+      if (!dock) return;
+
+      const configs = {
+        prelim: {
+          back: null,
+          next: { label: 'Part 1 →', tab: 'part1', cls: 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white' },
+        },
+        part1: {
+          back: { label: '← Setup', tab: 'prelim' },
+          next: { label: 'Part 2 →', tab: 'part2', cls: 'bg-gradient-to-r from-[#16A34A] to-[#0D9488] text-white' },
+        },
+        part2: {
+          back: { label: '← Part 1', tab: 'part1' },
+          next: { label: 'Part 3 →', tab: 'part3', cls: 'bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-[#422006]' },
+        },
+        part3: {
+          back: { label: '← Part 2', tab: 'part2' },
+          next: { label: 'Part 4 →', tab: 'part4', cls: 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white' },
+        },
+        part4: {
+          back: { label: '← Part 3', tab: 'part3' },
+          next: { label: 'Review →', tab: 'summary', cls: 'bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white' },
+        },
+        summary: {
+          back: { label: '← Part 4', tab: 'part4' },
+          reset: true,
+          save: true,
+        },
+        'summary-card': {
+          back: { label: '← Review', tab: 'summary' },
+          next: null,
+        },
+      };
+
+      const cfg = configs[tabId] || configs.prelim;
+      const pct = getCompletionPercent();
+      let html = '';
+
+      if (cfg.back) {
+        html += `
+          <button type="button" onclick="switchTab('${cfg.back.tab}', true)"
+                  class="px-3.5 py-2.5 rounded-full text-xs font-extrabold text-[#45494F] bg-[#ECEEF1] hover:bg-[#E4E6E9] cursor-pointer whitespace-nowrap">
+            ${cfg.back.label}
+          </button>
+        `;
+      } else {
+        html += `<span class="w-4 shrink-0"></span>`;
+      }
+
+      html += `
+        <span id="dock-progress-pct" class="px-2.5 py-1 rounded-full bg-[#F3F4F6] text-[11px] font-extrabold text-[#45494F] tabular-nums whitespace-nowrap">
+          ${pct}%
+        </span>
+      `;
+
+      if (cfg.reset && cfg.save) {
+        html += `
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="openResetModal()"
+                    class="px-3 py-2.5 rounded-full text-xs font-extrabold text-[#7B3535] bg-[#F2DCDB] hover:bg-[#E6C3C2] cursor-pointer whitespace-nowrap">
+              Reset
+            </button>
+            <button type="button" onclick="document.getElementById('add-quiz-form').requestSubmit()"
+                    class="px-4 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white shadow-md cursor-pointer whitespace-nowrap">
+              Save
+            </button>
+          </div>
+        `;
+      } else if (cfg.next) {
+        html += `
+          <button type="button" onclick="switchTab('${cfg.next.tab}', true)"
+                  class="px-4 py-2.5 rounded-full text-xs font-extrabold hover:brightness-110 shadow-md cursor-pointer whitespace-nowrap ${cfg.next.cls}">
+            ${cfg.next.label}
+          </button>
+        `;
+      }
+
+      dock.innerHTML = html;
     }
 
     function showStatus(message, type = 'success') {
@@ -1325,6 +1478,7 @@
     function confirmResetPoster() {
       closeResetModal();
       resetFormDefaults();
+      switchTab('prelim', true);
     }
 
     function saveGasUrl() {
@@ -1356,6 +1510,22 @@
       );
     }
 
+    function toggleQuickMember(name) {
+      const membersInput = document.getElementById('form-members');
+      if (!membersInput) return;
+      let current = normalizeMembersArray(membersInput.value);
+      const target = getCleanMemberName(name).toLowerCase();
+      const idx = current.findIndex(m => getCleanMemberName(m).toLowerCase() === target);
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        current.push(name);
+      }
+      membersInput.value = sortMembersAlpha(current).join(', ');
+      renderQuickMemberChips();
+      updateDockProgress();
+    }
+
     function addNewMember() {
       const addInput = document.getElementById('new-member-input');
       const membersInput = document.getElementById('form-members');
@@ -1364,12 +1534,10 @@
       const rawName = addInput.value.trim();
       if (!rawName) return;
 
-      // Add to quick chips list if not already present
       if (!REGULARS.some(n => n.toLowerCase() === rawName.toLowerCase())) {
         REGULARS = sortMembersAlpha([...REGULARS, rawName]);
       }
 
-      // Add to active roster list if not already present, then auto-sort
       let current = normalizeMembersArray(membersInput.value);
       if (!current.some(m => getCleanMemberName(m).toLowerCase() === rawName.toLowerCase())) {
         current.push(rawName);
@@ -1378,6 +1546,7 @@
 
       addInput.value = '';
       renderQuickMemberChips();
+      updateDockProgress();
     }
 
     const MEMBER_BADGE_ACTIVE = 'bg-[#FDE047] text-[#422006]';
@@ -1461,184 +1630,217 @@
       if (!container) return;
 
       const sortedRegulars = sortMembersAlpha(REGULARS);
-      container.innerHTML = sortedRegulars.map((name, idx) => {
-        const active = currentLower.includes(name.toLowerCase());
-        const initials = name.slice(0, 2).toUpperCase();
-        const theme = getMemberColorTheme(name, idx);
-        return `
-          <button type="button" onclick="toggleQuickMember('${name.replace(/'/g, "\\'")}')"
-                  class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full text-sm font-extrabold cursor-pointer ${
-                    active ? theme.active : theme.idle
-                  }">
-            <span class="w-7 h-7 rounded-full inline-flex items-center justify-center text-[11px] font-extrabold ${
-              active ? MEMBER_BADGE_ACTIVE : theme.badgeIdle
-            }">${initials}</span>
-            ${name}
-          </button>
-        `;
-      }).join('');
-    }
+      const existingBtns = container.querySelectorAll('button[data-member]');
+      const needsBuild = existingBtns.length !== sortedRegulars.length;
 
-    function toggleQuickMember(name) {
-      const input = document.getElementById('form-members');
-      if (!input) return;
-      let current = normalizeMembersArray(input.value);
-      const idx = current.findIndex(m => getCleanMemberName(m).toLowerCase() === name.toLowerCase());
-      if (idx >= 0) {
-        current.splice(idx, 1);
-      } else {
-        current.push(name);
+      if (needsBuild) {
+        container.innerHTML = sortedRegulars.map(name => {
+          const initials = name.slice(0, 2).toUpperCase();
+          return `
+            <button type="button" data-member="${escapeHtml(name)}" onclick="toggleQuickMember('${name.replace(/'/g, "\\'")}')"
+                    class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 text-sm font-extrabold cursor-pointer transition-all duration-300">
+              <span data-badge class="w-7 h-7 rounded-full inline-flex items-center justify-center text-[11px] font-extrabold transition-colors duration-300">${initials}</span>
+              ${escapeHtml(name)}
+            </button>
+          `;
+        }).join('');
       }
-      input.value = sortMembersAlpha(current).join(', ');
-      renderQuickMemberChips();
+
+      container.querySelectorAll('button[data-member]').forEach((btn, idx) => {
+        const name = btn.dataset.member;
+        const active = currentLower.includes(name.toLowerCase());
+        const theme = getMemberColorTheme(name, idx);
+        btn.className = `m3-morph inline-flex items-center gap-2.5 pl-2 pr-4 py-2 text-sm font-extrabold cursor-pointer ${
+          active ? `rounded-[24px] ${theme.active}` : `rounded-[12px] ${theme.idle}`
+        }`;
+        const badge = btn.querySelector('[data-badge]');
+        if (badge) {
+          badge.className = `w-7 h-7 rounded-full inline-flex items-center justify-center text-[11px] font-extrabold transition-colors duration-300 ${
+            active ? MEMBER_BADGE_ACTIVE : theme.badgeIdle
+          }`;
+        }
+      });
     }
 
-    function stepRound(id, delta, minVal, maxVal) {
+    function setRoundWhole(key, whole) {
+      const el = document.getElementById(`form-${key}`);
+      if (!el) return;
+      const cur = parseFloat(el.value) || 0;
+      if (whole < 10 && cur === whole) {
+        el.value = whole + 0.5;
+      } else {
+        el.value = whole;
+      }
+      el.classList.remove('score-pop');
+      void el.offsetWidth;
+      el.classList.add('score-pop');
+      recalcFormMetrics();
+    }
+
+    function stepRound(id, delta, min = 0, max = 10) {
       const el = document.getElementById(id);
       if (!el) return;
-      let effectiveMax = maxVal;
-      if (id.startsWith('form-bonus-score-')) {
-        const part = id.split('-').pop();
-        const totalEl = document.getElementById(`form-bonus-total-${part}`);
-        const candidate = Math.min(maxVal, Math.max(minVal, (parseFloat(el.value) || 0) + delta));
-        if (totalEl && delta > 0 && candidate > (parseFloat(totalEl.value) || 0)) {
-          totalEl.value = +candidate.toFixed(1);
-        }
-        effectiveMax = parseFloat(totalEl?.value) || 0;
-      } else if (id === 'form-table-score') {
-        effectiveMax = parseFloat(document.getElementById('form-table-total').value) || 0;
-      }
-      const next = Math.min(effectiveMax, Math.max(minVal, (parseFloat(el.value) || 0) + delta));
-      el.value = +next.toFixed(1);
-      if (id.startsWith('form-bonus-total-')) {
-        const part = id.split('-').pop();
-        const scoreEl = document.getElementById(`form-bonus-score-${part}`);
-        if (scoreEl && (parseFloat(scoreEl.value) || 0) > next) {
-          scoreEl.value = +next.toFixed(1);
-        }
-      } else if (id === 'form-table-total') {
-        const scoreEl = document.getElementById('form-table-score');
-        if (scoreEl && (parseFloat(scoreEl.value) || 0) > next) {
-          scoreEl.value = +next.toFixed(1);
-        }
-      }
-      if (id.startsWith('form-prize-')) {
-        const target = el.parentElement || el;
-        target.classList.remove('score-pop');
-        void target.offsetWidth;
-        target.classList.add('score-pop');
-      } else if (id.startsWith('form-bonus-') || id === 'form-table-score' || id === 'form-table-total') {
-        el.classList.remove('wipeout-pop');
-        void el.offsetWidth;
-        el.classList.add('wipeout-pop');
-      }
+      const cur = parseFloat(el.value) || 0;
+      const next = Math.min(max, Math.max(min, +(cur + delta).toFixed(1)));
+      el.value = next;
       recalcFormMetrics();
+    }
+
+    function toggleBonusSection(num) {
+      const fields = document.getElementById(`bonus-points-fields-${num}`);
+      const chevron = document.getElementById(`bonus-chevron-${num}`);
+      const btn = document.querySelector(`#bonus-card-${num} .bonus-toggle-btn`);
+      if (!fields) return;
+      const isOpen = fields.classList.toggle('is-open');
+      if (chevron) chevron.classList.toggle('rotate-180', isOpen);
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
     function setTableTotalPreset(val) {
       const totalEl = document.getElementById('form-table-total');
       const scoreEl = document.getElementById('form-table-score');
-      if (totalEl) {
-        totalEl.value = val;
-        totalEl.classList.remove('wipeout-pop');
-        void totalEl.offsetWidth;
-        totalEl.classList.add('wipeout-pop');
-      }
+      if (!totalEl) return;
+      totalEl.value = val;
       if (scoreEl) {
-        scoreEl.value = val;
-        scoreEl.classList.remove('wipeout-pop');
-        void scoreEl.offsetWidth;
-        scoreEl.classList.add('wipeout-pop');
+        const curScore = parseFloat(scoreEl.value) || 0;
+        if (curScore > val) scoreEl.value = val;
       }
+      recalcFormMetrics();
+    }
+
+    function setTableScorePreset(val) {
+      const scoreEl = document.getElementById('form-table-score');
+      if (!scoreEl) return;
+      scoreEl.value = val;
       recalcFormMetrics();
     }
 
     function updateTablePresetButtons() {
-      const totalVal = parseFloat(document.getElementById('form-table-total')?.value) || 0;
-      document.querySelectorAll('.table-preset-btn').forEach(btn => {
-        const isActive = parseFloat(btn.dataset.tablePreset) === totalVal;
-        btn.className = 'table-preset-btn py-3 rounded-full text-sm font-extrabold tabular-nums shadow-sm cursor-pointer transition ' +
-          (isActive
-            ? 'bg-[#059669] text-white'
-            : 'bg-white text-[#047857] hover:bg-[#A7F3D0]');
+      const total = parseFloat(document.getElementById('form-table-total')?.value) || 0;
+      const score = parseFloat(document.getElementById('form-table-score')?.value) || 0;
+
+      // Helper for connected segmented pill border-radius in a 5-column row
+      const getSegmentRadius = (colIdx, isActive) => {
+        if (isActive) return 'rounded-[22px]';
+        if (colIdx === 0) return 'rounded-l-[22px] rounded-r-[6px]';
+        if (colIdx === 4) return 'rounded-l-[6px] rounded-r-[22px]';
+        return 'rounded-[6px]';
+      };
+
+      // Update live-calculating score preset buttons (0%, 25%, 50%, 75%, 100%)
+      const scoreContainer = document.getElementById('table-score-presets');
+      if (scoreContainer) {
+        scoreContainer.className = 'grid grid-cols-5 gap-1';
+        const pcts = [0, 0.25, 0.5, 0.75, 1];
+        const existingBtns = scoreContainer.querySelectorAll('button[data-score-idx]');
+        if (existingBtns.length !== pcts.length) {
+          scoreContainer.innerHTML = pcts.map((p, idx) => `
+            <button type="button" data-score-idx="${idx}"
+                    class="m3-morph py-3 text-sm font-extrabold tabular-nums">
+              —
+            </button>
+          `).join('');
+        }
+
+        scoreContainer.querySelectorAll('button[data-score-idx]').forEach((btn, idx) => {
+          if (total <= 0) {
+            btn.disabled = true;
+            btn.textContent = '—';
+            btn.onclick = null;
+            btn.className = `m3-morph py-3 text-sm font-extrabold tabular-nums bg-white/60 text-[#C084FC] cursor-not-allowed ${getSegmentRadius(idx, false)}`;
+          } else {
+            const val = Math.round(total * pcts[idx]);
+            const active = score === val;
+            btn.disabled = false;
+            btn.textContent = val;
+            btn.onclick = () => setTableScorePreset(val);
+            btn.className = `m3-morph py-3 text-sm font-extrabold tabular-nums shadow-sm cursor-pointer ${getSegmentRadius(idx, active)} ${
+              active
+                ? 'bg-[#7E22CE] text-white'
+                : 'bg-white text-[#7E22CE] hover:bg-[#E9D5FF]'
+            }`;
+          }
+        });
+      }
+
+      // Highlight matching Total preset button with connected segmented corners
+      const totalBtns = document.querySelectorAll('.table-preset-btn');
+      totalBtns.forEach((btn, idx) => {
+        const presetVal = Number(btn.dataset.tablePreset);
+        const active = total === presetVal;
+        const colIdx = idx % 5;
+        btn.className = `table-preset-btn m3-morph py-3 text-sm font-extrabold tabular-nums shadow-sm cursor-pointer ${getSegmentRadius(colIdx, active)} ${
+          active
+            ? 'bg-[#7E22CE] text-white'
+            : 'bg-white text-[#7E22CE] hover:bg-[#E9D5FF]'
+        }`;
       });
     }
 
-    function toggleBonusSection(part) {
-      const fields = document.getElementById(`bonus-points-fields-${part}`);
-      const chevron = document.getElementById(`bonus-chevron-${part}`);
-      if (!fields) return;
-      const isHidden = fields.classList.toggle('hidden');
-      const btn = fields.previousElementSibling;
-      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
-      if (chevron) chevron.classList.toggle('rotate-180', !isHidden);
-    }
-
-    function setRoundWhole(key, num) {
-      const el = document.getElementById(`form-${key}`);
-      if (!el) return;
-      const current = parseFloat(el.value) || 0;
-      let next;
-      if (num === 10) {
-        next = 10;
-      } else if (current === num) {
-        next = num + 0.5;
-      } else if (current === num + 0.5) {
-        next = num;
-      } else {
-        next = num;
-      }
-      el.value = +Math.min(10, Math.max(0, next)).toFixed(1);
-      recalcFormMetrics();
-      el.classList.remove('score-pop');
-      void el.offsetWidth;
-      el.classList.add('score-pop');
-    }
-
     function renderRoundKeypads() {
-      const themes = {
-        r1: { active: 'bg-[#1D4ED8] text-white shadow-md', idle: 'bg-white/90 text-[#1D4ED8] hover:bg-white' },
-        r2: { active: 'bg-[#15803D] text-white shadow-md', idle: 'bg-white/90 text-[#15803D] hover:bg-white' },
-        r3: { active: 'bg-[#A16207] text-white shadow-md', idle: 'bg-white/90 text-[#713F12] hover:bg-white' },
-        r4: { active: 'bg-[#C2410C] text-white shadow-md', idle: 'bg-white/90 text-[#C2410C] hover:bg-white' },
-      };
       const topRow = [6, 7, 8, 9, 10];
       const bottomRow = [0, 1, 2, 3, 4, 5];
+      const themes = {
+        r1: {
+          active: 'bg-[#1D4ED8] text-white shadow-sm',
+          idle: 'bg-white/90 text-[#1E3A8A] hover:bg-[#DBEAFE] border border-[#BFDBFE]',
+        },
+        r2: {
+          active: 'bg-[#15803D] text-white shadow-sm',
+          idle: 'bg-white/90 text-[#14532D] hover:bg-[#DCFCE7] border border-[#BBF7D0]',
+        },
+        r3: {
+          active: 'bg-[#EAB308] text-[#422006] shadow-sm',
+          idle: 'bg-white/90 text-[#713F12] hover:bg-[#FEF9C3] border border-[#FEF08A]',
+        },
+        r4: {
+          active: 'bg-[#C2410C] text-white shadow-sm',
+          idle: 'bg-white/90 text-[#7C2D12] hover:bg-[#FFEDD5] border border-[#FED7AA]',
+        },
+      };
 
       Object.keys(themes).forEach(key => {
         const container = document.getElementById(`keypad-${key}`);
         const el = document.getElementById(`form-${key}`);
         if (!container || !el) return;
 
-        const val = parseFloat(el.value) || 0;
+        const rawVal = el.value.trim();
+        const hasVal = rawVal !== '';
+        const val = hasVal ? (parseFloat(rawVal) || 0) : null;
         const theme = themes[key];
 
-        const makeBtn = k => {
-          const isExact = val === k;
-          const isHalf = val === k + 0.5;
-          const isSelected = isExact || isHalf;
-          const label = isHalf ? `${k}.5` : `${k}`;
-          return `
-            <button type="button" onclick="setRoundWhole('${key}', ${k})"
+        if (!container.querySelector('button[data-k]')) {
+          const makeBtn = k => `
+            <button type="button" data-k="${k}" onclick="setRoundWhole('${key}', ${k})"
                     title="${k < 10 ? `Tap again to toggle ${k}.5` : '10 (max)'}"
-                    class="h-12 sm:h-11 rounded-2xl text-sm font-extrabold tabular-nums transition cursor-pointer flex items-center justify-center ${
-                      isSelected ? theme.active : theme.idle
-                    }">
-              ${label}
+                    class="h-12 sm:h-11 text-sm font-extrabold tabular-nums transition-all duration-300 cursor-pointer flex items-center justify-center">
+              ${k}
             </button>
           `;
-        };
+          container.innerHTML = `
+            <div class="grid grid-cols-5 gap-2">${topRow.map(makeBtn).join('')}</div>
+            <div class="grid grid-cols-6 gap-2">${bottomRow.map(makeBtn).join('')}</div>
+          `;
+        }
 
-        container.innerHTML = `
-          <div class="grid grid-cols-5 gap-2">${topRow.map(makeBtn).join('')}</div>
-          <div class="grid grid-cols-6 gap-2">${bottomRow.map(makeBtn).join('')}</div>
-        `;
+        container.querySelectorAll('button[data-k]').forEach(btn => {
+          const k = Number(btn.dataset.k);
+          const isExact = hasVal && val === k;
+          const isHalf = hasVal && val === k + 0.5;
+          const isSelected = isExact || isHalf;
+          btn.textContent = isHalf ? `${k}.5` : `${k}`;
+          btn.className = `m3-morph h-12 sm:h-11 text-sm font-extrabold tabular-nums cursor-pointer flex items-center justify-center ${
+            isSelected ? `rounded-[24px] ${theme.active}` : `rounded-[10px] ${theme.idle}`
+          }`;
+        });
       });
     }
 
     function toggleWipeoutIndex(idx) {
-      const cycle = { '?': 'O', 'O': 'X', 'X': '?' };
-      formWipeoutState[idx] = cycle[formWipeoutState[idx]] || '?';
+      const order = ['?', 'O', 'X'];
+      const cur = formWipeoutState[idx] || '?';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      formWipeoutState[idx] = next;
       renderFormWipeoutToggles(idx);
       recalcFormMetrics();
     }
@@ -1669,7 +1871,8 @@
           const rowBorderShadow = hasWrong
             ? 'border border-[#3A1C1C] shadow-[0_8px_24px_rgba(74,37,37,0.22)]'
             : 'border border-[#FECACA] shadow-[0_8px_24px_rgba(220,38,38,0.10)]';
-          row.className = `relative overflow-hidden flex flex-col gap-4 ${rowBgClass} ${rowBorderShadow} rounded-[28px] p-5 sm:p-6 transition-colors duration-300`;
+          const shimmerCls = allCorrect ? ' card-shimmer-100' : '';
+          row.className = `relative overflow-hidden flex flex-col gap-4 ${rowBgClass} ${rowBorderShadow}${shimmerCls} rounded-[28px] p-5 sm:p-6 transition-colors duration-300`;
         }
         if (bgBar) {
           bgBar.className = `absolute inset-y-0 left-0 pointer-events-none transition-all duration-300 ease-out ${barColorClass}`;
@@ -1688,18 +1891,27 @@
           }`;
         }
 
-        slot.innerHTML = `
-          <button type="button" onclick="toggleWipeoutIndex(${idx})" title="Wipeout Question ${idx + 1}"
-                  class="w-36 sm:w-40 h-12 sm:h-11 rounded-full text-2xl font-extrabold flex items-center justify-center leading-none shadow-sm cursor-pointer transition ${
-                    val === 'O'
-                      ? (useLightText ? 'bg-white text-[#B91C1C]' : 'bg-[#B91C1C] text-white')
-                      : val === 'X'
-                        ? 'bg-[#1F2937] text-[#F87171]'
-                        : 'bg-[#E4E6E9] text-[#45494F]'
-                  }${popIdx === idx ? ' wipeout-pop' : ''}">
-            ${val}
-          </button>
-        `;
+        let btn = slot.querySelector('button[data-wipeout-btn]');
+        if (!btn) {
+          slot.innerHTML = `
+            <button type="button" data-wipeout-btn onclick="toggleWipeoutIndex(${idx})" title="Wipeout Question ${idx + 1}"
+                    class="h-12 sm:h-11 text-2xl font-extrabold flex items-center justify-center leading-none shadow-sm cursor-pointer transition-all duration-300"></button>
+          `;
+          btn = slot.querySelector('button[data-wipeout-btn]');
+        }
+        btn.textContent = val;
+        btn.className = `m3-morph h-12 sm:h-11 text-2xl font-extrabold flex items-center justify-center leading-none shadow-sm cursor-pointer ${
+          val === 'O'
+            ? (useLightText ? 'w-48 rounded-[28px] bg-white text-[#B91C1C]' : 'w-48 rounded-[28px] bg-[#B91C1C] text-white')
+            : val === 'X'
+              ? 'w-48 rounded-[10px] bg-[#09090B] text-[#F87171]'
+              : 'w-32 rounded-[28px] bg-[#E4E6E9] text-[#45494F]'
+        }`;
+        if (popIdx === idx) {
+          btn.classList.remove('wipeout-pop');
+          void btn.offsetWidth;
+          btn.classList.add('wipeout-pop');
+        }
       });
 
       const summary = document.getElementById('wipeout-summary-3');
@@ -1714,7 +1926,7 @@
       }
     }
 
-    function renderCoinTrail() {
+    function renderCoinTrail(popLast = false) {
       const container = document.getElementById('ht-coin-trail');
       const input = document.getElementById('form-ht-result');
       if (!container || !input) return;
@@ -1734,10 +1946,13 @@
       const denom = Math.pow(2, n);
       const pct = (100 / denom);
       const pctStr = pct >= 1 ? `${pct.toFixed(1).replace(/\.0$/, '')}%` : `${pct.toFixed(2)}%`;
-      const coinsHtml = val.split('').map(ch => ch === 'H'
-        ? '<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[#422006] text-xs font-extrabold inline-flex items-center justify-center shadow-sm">H</span>'
-        : '<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] text-white text-xs font-extrabold inline-flex items-center justify-center shadow-sm">T</span>'
-      ).join('');
+      const chars = val.split('');
+      const coinsHtml = chars.map((ch, idx) => {
+        const popCls = popLast && idx === chars.length - 1 ? ' score-pop' : '';
+        return ch === 'H'
+          ? `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[#422006] text-xs font-extrabold inline-flex items-center justify-center shadow-sm${popCls}">H</span>`
+          : `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] text-white text-xs font-extrabold inline-flex items-center justify-center shadow-sm${popCls}">T</span>`;
+      }).join('');
       container.innerHTML = `
         <div class="w-full flex flex-col items-center gap-2">
           <div class="flex flex-wrap items-center justify-center gap-2">${coinsHtml}</div>
@@ -1990,7 +2205,7 @@
       const input = document.getElementById('form-ht-result');
       if (!input) return;
       input.value = (input.value || '') + (side === 'H' ? 'H' : 'T');
-      renderCoinTrail();
+      renderCoinTrail(true);
       recalcFormMetrics();
     }
 
@@ -1998,7 +2213,7 @@
       const input = document.getElementById('form-ht-result');
       if (!input) return;
       input.value = (input.value || '').slice(0, -1);
-      renderCoinTrail();
+      renderCoinTrail(false);
       recalcFormMetrics();
     }
 
@@ -2030,6 +2245,7 @@
 
       let roundsSum = 0;
       Object.keys(roundThemes).forEach(key => {
+        const el = document.getElementById(`form-${key}`);
         const val = Math.min(10, Math.max(0, getNum(`form-${key}`)));
         roundsSum += val;
         const pct = (val / 10) * 100;
@@ -2037,23 +2253,26 @@
         const t = roundThemes[key];
 
         const bar = document.getElementById(`bar-${key}`);
+        const row = document.getElementById(`row-${key}`);
         const label = document.getElementById(`label-${key}`);
         const rating = document.getElementById(`rating-${key}`);
-        const input = document.getElementById(`form-${key}`);
 
+        if (row) row.classList.toggle('card-shimmer-100', isFull);
         if (bar) {
           bar.style.width = `${pct}%`;
           bar.className = `bar-fill absolute inset-y-0 left-0 pointer-events-none ${isFull ? t.barFull : t.bar}`;
         }
+        const useWhiteText = isFull && key !== 'r3';
         if (label) {
-          label.className = `text-sm sm:text-base font-extrabold transition-colors duration-200 ${isFull ? 'text-white' : t.label}`;
+          label.className = `text-sm sm:text-base font-extrabold transition-colors duration-200 ${useWhiteText ? 'text-white' : t.label}`;
         }
         if (rating) {
-          rating.textContent = val > 0 ? (getRoundRating(val) || 'out of 10') : 'out of 10';
-          rating.className = `text-xs font-extrabold uppercase tracking-wider opacity-75 transition-colors duration-200 ${isFull ? 'text-white' : t.val}`;
+          const rLabel = getRoundRating(val);
+          rating.textContent = rLabel || 'out of 10';
+          rating.className = `text-xs font-extrabold uppercase tracking-widest opacity-75 transition-colors duration-200 ${useWhiteText ? 'text-white' : t.val}`;
         }
-        if (input) {
-          input.className = `w-40 text-center font-extrabold text-6xl sm:text-7xl tabular-nums bg-transparent focus:outline-none focus:ring-2 rounded-2xl transition-colors duration-200 ${isFull ? 'text-white focus:ring-white/60' : `${t.val} focus:ring-current`}`;
+        if (el) {
+          el.classList.toggle('text-white', useWhiteText);
         }
       });
 
@@ -2092,14 +2311,35 @@
       if (p4PctEl) p4PctEl.textContent = `${quizPct}%`;
 
       // Table Round
-      const tableScore = getNum('form-table-score');
       const tableTotal = getNum('form-table-total');
+      const tableScoreEl = document.getElementById('form-table-score');
+      let tableScore = getNum('form-table-score');
+      if (tableScore > tableTotal) {
+        tableScore = Math.max(0, tableTotal);
+        if (tableScoreEl) tableScoreEl.value = tableScore;
+      }
       const tablePct = tableTotal > 0 ? +((tableScore / tableTotal) * 100).toFixed(1) : 0;
       const tablePerf = +(tablePct * 0.2).toFixed(1);
       const tableGrade = scoreToGrade(tablePct);
-
+      const tCard = document.getElementById('table-round-card');
       const tBar = document.getElementById('table-round-bar');
-      if (tBar) tBar.style.width = `${Math.min(100, tablePct)}%`;
+      const tLabel = document.getElementById('table-round-label');
+      const tPctEl = document.getElementById('table-round-pct');
+      const isTableFull = tableTotal > 0 && tablePct >= 100;
+      if (tCard) {
+        tCard.classList.toggle('card-shimmer-100', isTableFull);
+      }
+      if (tBar) {
+        tBar.style.width = `${Math.min(100, tablePct)}%`;
+        tBar.className = `bar-fill absolute inset-y-0 left-0 pointer-events-none ${isTableFull ? 'bg-[#9333EA]' : 'bg-[#E9D5FF]/70'}`;
+      }
+      if (tLabel) {
+        tLabel.className = `text-sm sm:text-base font-extrabold transition-colors duration-200 ${isTableFull ? 'text-white' : 'text-[#7E22CE]'}`;
+      }
+      if (tPctEl) {
+        tPctEl.textContent = tableTotal > 0 ? `${tablePct}%` : '—';
+        tPctEl.className = `text-base sm:text-lg font-extrabold tracking-tighter tabular-nums transition-colors duration-200 ${isTableFull ? 'text-white' : 'text-[#7E22CE]'}`;
+      }
       updateTablePresetButtons();
 
       // Prize money dynamic width
@@ -2111,6 +2351,9 @@
         totalPrize += v;
         if (el) el.style.width = `${Math.max(1, String(el.value || '0').length)}ch`;
       });
+
+      const prizePill = document.getElementById('prize-pill');
+      if (prizePill) prizePill.textContent = `$${+totalPrize.toFixed(2)}`;
 
       const prizePerf = Math.min(10, +(totalPrize / 10).toFixed(1));
       const totalPerf = +(quizPerf + tablePerf).toFixed(1);
@@ -2134,6 +2377,7 @@
         totalPerf,
         overallGrade
       };
+      updateDockProgress();
     }
 
     function renderSummaryTab() {
@@ -2252,57 +2496,31 @@
       container.className = 'max-w-sm mx-auto bg-[#FAF6EC] text-[#1C1814] border-2 border-[#1C1814] p-5 sm:p-6 shadow-md text-left space-y-4';
       container.innerHTML = `
         <header class="text-center border-b-2 border-[#1C1814] pb-3 space-y-1">
-          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#57534E]">Quiz Report · #${escapeHtml(row[0])} · ${escapeHtml(row[1])}</p>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#57534E]">Quiz Report · ${escapeHtml(row[1])}</p>
           <h3 class="summary-serif text-2xl font-bold leading-tight">${escapeHtml(row[2])}</h3>
           <p class="text-[11px] font-medium text-[#57534E]">${escapeHtml(row[3])}</p>
         </header>
 
-        <section class="space-y-3 divide-y divide-[#1C1814]/20">
-          <div class="flex items-start justify-between gap-3 pt-1">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-widest text-[#57534E]">Quiz Rounds</p>
-              <p class="summary-serif text-3xl font-bold tabular-nums leading-none mt-1">${row[15]}/${row[16]}</p>
-            </div>
-            <div class="flex flex-wrap justify-end gap-1.5 pt-1">
-              <span class="${chipCls}">${row[17]}%</span>
-              <span class="${chipCls}">${escapeHtml(row[19])}</span>
-              <span class="${chipCls}">R1 ${row[7]}</span>
-              <span class="${chipCls}">R2 ${row[8]}</span>
-              <span class="${chipCls}">R3 ${row[9]}</span>
-              <span class="${chipCls}">R4 ${row[10]}</span>
-              <span class="${chipCls}">W ${escapeHtml(row[11])}</span>
-            </div>
+        <section class="grid grid-cols-2 gap-3 border-b border-[#1C1814]/30 pb-3 text-center">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#57534E]">Quiz Rounds</p>
+            <p class="summary-serif text-4xl font-bold tracking-tighter leading-none mt-1 tabular-nums">${row[17]}%</p>
+            <p class="text-[11px] font-bold text-[#57534E] tabular-nums mt-1">${row[15]}/${row[16]}</p>
           </div>
-
-          <div class="flex items-start justify-between gap-3 pt-3">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-widest text-[#57534E]">Table Round</p>
-              <p class="summary-serif text-3xl font-bold tabular-nums leading-none mt-1">${row[20]}/${row[21]}</p>
-            </div>
-            <div class="flex flex-wrap justify-end gap-1.5 pt-1">
-              <span class="${chipCls}">${row[22]}%</span>
-              <span class="${chipCls}">${escapeHtml(row[24])}</span>
-            </div>
-          </div>
-
-          <div class="flex items-start justify-between gap-3 pt-3">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-widest text-[#57534E]">Prize Money Ledger</p>
-              <p class="summary-serif text-3xl font-bold tabular-nums leading-none mt-1">$${row[31]}</p>
-            </div>
-            <div class="flex flex-wrap justify-end gap-1.5 pt-1">
-              ${prizeChips.length
-                ? prizeChips.map(c => `<span class="${chipCls}">${escapeHtml(c)}</span>`).join('')
-                : `<span class="${chipCls}">$0 WON</span>`
-              }
-            </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#57534E]">Table Round</p>
+            <p class="summary-serif text-4xl font-bold tracking-tighter leading-none mt-1 tabular-nums">${row[22]}%</p>
+            <p class="text-[11px] font-bold text-[#57534E] tabular-nums mt-1">${row[20]}/${row[21]}</p>
           </div>
         </section>
 
-        <footer class="border-t-2 border-[#1C1814] pt-3 flex items-center justify-between">
-          <span class="text-[10px] font-bold uppercase tracking-widest">Total Performance</span>
-          <span class="summary-serif text-xl font-bold tabular-nums">${row[33]} · ${escapeHtml(row[34])}</span>
-        </footer>
+        <section class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#57534E]">Prize Money</span>
+            <span class="summary-serif text-3xl font-bold tracking-tighter tabular-nums">$${row[31]}</span>
+          </div>
+          ${prizeChips.length ? `<div class="flex flex-wrap gap-1.5">${prizeChips.map(c => `<span class="${chipCls}">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+        </section>
       `;
     }
 
@@ -2323,7 +2541,12 @@
       recalcFormMetrics();
       renderLedgerTable();
       autoResizeTeamName(document.getElementById('form-team-name'));
+      ['form-date', 'form-team-name', 'form-table-theme', 'form-music-theme', 'form-wipeout-theme'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateDockProgress);
+      });
       switchTab('prelim');
+      window.addEventListener('resize', () => switchTab(currentTab));
     })();
   </script>
 </body>
