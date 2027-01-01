@@ -430,6 +430,9 @@
               </div>
             </div>
           </section>
+
+          <!-- Page Progress Checklist (Setup) -->
+          <div id="checklist-prelim" class="pt-2 px-1 space-y-2"></div>
         </div>
 
         <!-- TAB: PART 1 (R1, WIPEOUT Q1, BONUS, HEADS/TAILS & H/T PRIZE) -->
@@ -450,7 +453,7 @@
           </div>
 
           <!-- Bonus Marks (Round 1) -->
-          <div id="bonus-card-1" onclick="if (event.target.closest('#bonus-points-fields-1') || event.target.closest('.bonus-toggle-btn')) return; toggleBonusSection(1);" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)] cursor-pointer">
+          <div id="bonus-card-1" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)]">
             <div id="bonus-bar-1" class="bar-fill absolute inset-y-0 left-0 bg-[#FBCFE8]/70 pointer-events-none" style="width: 0%;"></div>
             <button type="button" onclick="toggleBonusSection(1)" aria-expanded="false" aria-controls="bonus-points-fields-1"
                     class="bonus-toggle-btn relative z-10 w-full flex items-center justify-between gap-2 cursor-pointer text-left">
@@ -463,7 +466,8 @@
               </span>
             </button>
             <div id="bonus-points-fields-1" class="bonus-accordion relative z-10">
-              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
+              <div class="bonus-accordion-inner">
+                <div class="grid grid-cols-1 gap-3 pt-1">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-1" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -482,6 +486,7 @@
                   <button type="button" aria-label="Increase Part 1 Bonus Total" onclick="stepRound('form-bonus-total-1', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+                </div>
               </div>
             </div>
           </div>
@@ -497,12 +502,12 @@
           </div>
 
           <!-- Heads / Tails Coin-Flip Trail -->
-          <section class="bg-[#FFFBEB] border border-[#FDE68A] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(217,119,6,0.12)]">
-            <div class="flex items-center justify-between gap-2">
+          <section id="ht-card" class="relative overflow-hidden bg-[#FFFBEB] border border-[#FDE68A] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(217,119,6,0.12)] transition-colors duration-300">
+            <div class="relative z-10 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="text-sm sm:text-base font-extrabold text-[#B45309]">Heads / Tails</span>
+                <span id="ht-card-title" class="text-sm sm:text-base font-extrabold text-[#B45309] transition-colors duration-200">Heads / Tails</span>
               </div>
-              <svg class="w-6 h-6 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="ht-card-icon" class="w-6 h-6 text-[#D97706] transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="9" cy="12" r="6" />
                 <path d="M15 6.3a6 6 0 1 1 0 11.4" />
                 <path d="M9 9.5v5" />
@@ -510,13 +515,13 @@
             </div>
 
             <!-- Live Visual Coin Medallion Trail (Centered) -->
-            <div id="ht-coin-trail" class="min-h-[64px] bg-white rounded-2xl p-3.5 flex flex-wrap items-center justify-center gap-2 shadow-sm"></div>
+            <div id="ht-coin-trail" class="relative z-10 min-h-[64px] bg-white rounded-2xl p-3.5 flex flex-wrap items-center justify-center gap-2 shadow-sm"></div>
 
-            <!-- Hidden value + Circular Head/Tail Buttons with Remove Below -->
+            <!-- Hidden value + Circular Head/Tail Buttons with Slash & Remove Below -->
             <input type="hidden" id="form-ht-result" value="" />
-            <div class="flex flex-col items-center gap-3 pt-1">
+            <div class="relative z-10 flex flex-col items-center gap-3 pt-1">
               <div class="flex items-center justify-center gap-6">
-                <button type="button" onclick="appendCoinFlip('H')"
+                <button type="button" id="ht-heads-btn" onclick="appendCoinFlip('H')"
                         class="relative overflow-hidden w-24 h-24 rounded-full text-sm font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#FDE047] to-[#F59E0B] hover:brightness-105 text-[#422006] border-4 border-[#FEF3C7] cursor-pointer flex items-center justify-center">
                   <!-- Concentric Rings (8 rings, faded) -->
                   <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" aria-hidden="true">
@@ -531,7 +536,7 @@
                   </svg>
                   <span class="relative z-10">Heads</span>
                 </button>
-                <button type="button" onclick="appendCoinFlip('T')"
+                <button type="button" id="ht-tails-btn" onclick="appendCoinFlip('T')"
                         class="relative overflow-hidden w-24 h-24 rounded-full text-sm font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#38BDF8] to-[#2563EB] hover:brightness-110 text-white border-4 border-[#E0F2FE] cursor-pointer flex items-center justify-center">
                   <!-- 16 Lines Through Center (32 wedges, faded) -->
                   <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" aria-hidden="true">
@@ -555,12 +560,40 @@
                   <span class="relative z-10">Tails</span>
                 </button>
               </div>
-              <button type="button" onclick="removeLastCoinFlip()"
-                      class="py-2.5 px-7 rounded-2xl text-xs font-extrabold uppercase tracking-wider bg-[#E5E7EB] hover:bg-[#D1D5DB] text-[#374151] shadow-sm cursor-pointer">
-                Remove
-              </button>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" id="ht-eliminator-btn" onclick="appendCoinFlip('/')"
+                        title="Add eliminator slash (/)"
+                        class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#F43F5E] to-[#DC2626] hover:brightness-105 text-white border border-[#B91C1C] shadow-sm cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                    <line x1="5" y1="19" x2="19" y2="5" />
+                  </svg>
+                  <span>Lose</span>
+                </button>
+                <button type="button" onclick="removeLastCoinFlip()"
+                        class="py-2.5 px-7 rounded-2xl text-xs font-extrabold uppercase tracking-wider bg-[#E5E7EB] hover:bg-[#D1D5DB] text-[#374151] shadow-sm cursor-pointer">
+                  Remove
+                </button>
+                <button type="button" id="ht-winner-btn" onclick="appendCoinFlip('!')"
+                        title="Mark as Winner (!)"
+                        class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#22C55E] to-[#15803D] hover:brightness-105 text-white border border-[#166534] shadow-sm cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                  </svg>
+                  <span>Win</span>
+                </button>
+              </div>
+              <!-- Heads/Tails Finalist Multi-Select (Active Quiz Night Members) -->
+              <div class="w-full max-w-md pt-2 space-y-2 text-center">
+                <span id="ht-finalist-label" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#92400E]/80 transition-colors duration-200">Heads/Tails Finalist</span>
+                <div id="ht-finalist-chips" class="flex flex-wrap items-center justify-center gap-2"></div>
+                <input type="hidden" id="form-ht-finalist" value="" />
+              </div>
+              <div id="ht-status-text" class="text-center"></div>
             </div>
           </section>
+
+          <!-- Page Progress Checklist (Part 1) -->
+          <div id="checklist-part1" class="pt-2 px-1 space-y-2"></div>
         </div>
 
         <!-- TAB: PART 2 (R2, WIPEOUT Q2, BONUS, TABLE ROUND SCORE & TOTAL) -->
@@ -581,7 +614,7 @@
           </div>
 
           <!-- Bonus Marks (Round 2) -->
-          <div id="bonus-card-2" onclick="if (event.target.closest('#bonus-points-fields-2') || event.target.closest('.bonus-toggle-btn')) return; toggleBonusSection(2);" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)] cursor-pointer">
+          <div id="bonus-card-2" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)]">
             <div id="bonus-bar-2" class="bar-fill absolute inset-y-0 left-0 bg-[#FBCFE8]/70 pointer-events-none" style="width: 0%;"></div>
             <button type="button" onclick="toggleBonusSection(2)" aria-expanded="false" aria-controls="bonus-points-fields-2"
                     class="bonus-toggle-btn relative z-10 w-full flex items-center justify-between gap-2 cursor-pointer text-left">
@@ -594,7 +627,8 @@
               </span>
             </button>
             <div id="bonus-points-fields-2" class="bonus-accordion relative z-10">
-              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
+              <div class="bonus-accordion-inner">
+                <div class="grid grid-cols-1 gap-3 pt-1">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-2" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -613,6 +647,7 @@
                   <button type="button" aria-label="Increase Part 2 Bonus Total" onclick="stepRound('form-bonus-total-2', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+                </div>
               </div>
             </div>
           </div>
@@ -676,6 +711,9 @@
               </div>
             </div>
           </section>
+
+          <!-- Page Progress Checklist (Part 2) -->
+          <div id="checklist-part2" class="pt-2 px-1 space-y-2"></div>
         </div>
 
         <!-- TAB: PART 3 (R3, BONUS, WIPEOUT Q3) -->
@@ -696,7 +734,7 @@
           </div>
 
           <!-- Bonus Marks (Round 3) -->
-          <div id="bonus-card-3" onclick="if (event.target.closest('#bonus-points-fields-3') || event.target.closest('.bonus-toggle-btn')) return; toggleBonusSection(3);" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)] cursor-pointer">
+          <div id="bonus-card-3" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)]">
             <div id="bonus-bar-3" class="bar-fill absolute inset-y-0 left-0 bg-[#FBCFE8]/70 pointer-events-none" style="width: 0%;"></div>
             <button type="button" onclick="toggleBonusSection(3)" aria-expanded="false" aria-controls="bonus-points-fields-3"
                     class="bonus-toggle-btn relative z-10 w-full flex items-center justify-between gap-2 cursor-pointer text-left">
@@ -709,7 +747,8 @@
               </span>
             </button>
             <div id="bonus-points-fields-3" class="bonus-accordion relative z-10">
-              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
+              <div class="bonus-accordion-inner">
+                <div class="grid grid-cols-1 gap-3 pt-1">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-3" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -728,6 +767,7 @@
                   <button type="button" aria-label="Increase Part 3 Bonus Total" onclick="stepRound('form-bonus-total-3', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+                </div>
               </div>
             </div>
           </div>
@@ -741,6 +781,9 @@
             </div>
             <div id="wipeout-slot-2" class="relative z-10 flex items-center justify-center py-1"></div>
           </div>
+
+          <!-- Page Progress Checklist (Part 3) -->
+          <div id="checklist-part3" class="pt-2 px-1 space-y-2"></div>
         </div>
 
 
@@ -762,7 +805,7 @@
           </div>
 
           <!-- Bonus Marks (Round 4) -->
-          <div id="bonus-card-4" onclick="if (event.target.closest('#bonus-points-fields-4') || event.target.closest('.bonus-toggle-btn')) return; toggleBonusSection(4);" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)] cursor-pointer">
+          <div id="bonus-card-4" class="bonus-card relative overflow-hidden bg-[#FDF2F8] border border-[#FBCFE8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(219,39,119,0.10)]">
             <div id="bonus-bar-4" class="bar-fill absolute inset-y-0 left-0 bg-[#FBCFE8]/70 pointer-events-none" style="width: 0%;"></div>
             <button type="button" onclick="toggleBonusSection(4)" aria-expanded="false" aria-controls="bonus-points-fields-4"
                     class="bonus-toggle-btn relative z-10 w-full flex items-center justify-between gap-2 cursor-pointer text-left">
@@ -775,7 +818,8 @@
               </span>
             </button>
             <div id="bonus-points-fields-4" class="bonus-accordion relative z-10">
-              <div class="bonus-accordion-inner grid grid-cols-1 gap-3">
+              <div class="bonus-accordion-inner">
+                <div class="grid grid-cols-1 gap-3 pt-1">
               <div class="bg-[#FCE7F3] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <label for="form-bonus-score-4" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9D174D] whitespace-nowrap">Score</label>
                 <div class="flex items-center gap-2">
@@ -794,6 +838,7 @@
                   <button type="button" aria-label="Increase Part 4 Bonus Total" onclick="stepRound('form-bonus-total-4', 0.5, 0, 200)" class="bonus-stepper-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-white hover:bg-[#FBCFE8] font-extrabold text-xl text-[#BE185D] leading-none shadow-sm cursor-pointer">+</button>
                 </div>
               </div>
+                </div>
               </div>
             </div>
           </div>
@@ -896,6 +941,9 @@
             </div>
             <div id="prize-total-display" class="relative z-10 text-center text-2xl sm:text-3xl font-extrabold text-[#15803D] tabular-nums pt-1 transition-colors duration-200">$0</div>
           </section>
+
+          <!-- Page Progress Checklist (Part 4) -->
+          <div id="checklist-part4" class="pt-2 px-1 space-y-2"></div>
         </div>
 
         <!-- TAB: REVIEW (LIVE OVERVIEW, RESET & SAVE) -->
@@ -967,6 +1015,7 @@
             <div class="rounded-[24px] bg-[#FFFBEB] border border-[#FCD34D]/60 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2">
               <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#B45309]/80">Heads / Tails</p>
               <div id="sum-ht-trail" class="flex flex-wrap items-center gap-1.5 min-h-[28px]"></div>
+              <p class="text-[11px] font-bold text-[#92400E]/90">Finalist: <span id="sum-ht-finalist" class="font-extrabold text-[#78350F]">—</span></p>
             </div>
           </div>
 
@@ -989,13 +1038,32 @@
                 <p class="text-[10px] font-extrabold uppercase text-[#6B21A8]">Table</p>
                 <p id="sum-prize-table" class="text-sm font-extrabold text-[#581C87] tabular-nums">$0</p>
               </div>
-              <div class="rounded-2xl bg-[#EDE9FE] p-2.5 text-center">
-                <p class="text-[10px] font-extrabold uppercase text-[#5B21B6]">Other</p>
-                <p id="sum-prize-other" class="text-sm font-extrabold text-[#4C1D95] tabular-nums">$0</p>
+              <div class="rounded-2xl bg-[#DCFCE7] p-2.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase text-[#166534]">Other</p>
+                <p id="sum-prize-other" class="text-sm font-extrabold text-[#15803D] tabular-nums">$0</p>
               </div>
               <div class="col-span-2 sm:col-span-1 rounded-2xl bg-[#E0F2FE] p-2.5 text-center">
                 <p class="text-[10px] font-extrabold uppercase text-[#075985]">Quiz</p>
                 <p id="sum-prize-quiz" class="text-sm font-extrabold text-[#0C4A6E] tabular-nums">$0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Completion Checklist (Before Actions) -->
+          <div id="checklist-review-card" class="bonus-card bg-white border border-[#E2E4E8] rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-sm">
+            <button type="button" onclick="toggleReviewChecklist()" aria-expanded="false" aria-controls="checklist-review-accordion"
+                    class="bonus-toggle-btn w-full flex items-center justify-between gap-2 cursor-pointer text-left">
+              <span class="text-sm sm:text-base font-extrabold text-[#1E2022]">Completion Checklist</span>
+              <span class="inline-flex items-center gap-2 pointer-events-none">
+                <span id="checklist-review-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#ECEEF1] text-[#45494F]">0%</span>
+                <svg id="checklist-review-chevron" class="w-4 h-4 text-[#45494F] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+            <div id="checklist-review-accordion" class="bonus-accordion">
+              <div class="bonus-accordion-inner">
+                <div id="checklist-review" class="pt-1 space-y-4"></div>
               </div>
             </div>
           </div>
@@ -1033,7 +1101,7 @@
                   Copy All (TSV)
                 </button>
                 <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-full text-xs font-extrabold text-white bg-[#3D6B63] hover:bg-[#2E544D] cursor-pointer shadow-sm">
-                  Export CSV (35 cols)
+                  Export CSV (36 cols)
                 </button>
                 <button type="button" onclick="clearSavedLedger()" class="px-4 py-2 rounded-full text-xs font-bold text-[#7B3535] bg-[#F2DCDB] hover:bg-[#E6C3C2] cursor-pointer">
                   Clear
@@ -1173,7 +1241,7 @@
       'Wipeout Results', 'Wipeout Score', 'Bonus Score', 'Bonus Total',
       'Quiz Rounds Score', 'Quiz Rounds Total', 'Quiz Rounds Percent', 'Quiz Rounds Performance', 'Quiz Rounds Grade',
       'Table Round Score', 'Table Round Total', 'Table Round Percent', 'Table Round Performance', 'Table Round Grade',
-      'Heads/Tails Result', 'Heads/Tails Prize Money', 'Team Name Prize Money', 'Table Round Prize Money', 'Other Prize Money',
+      'Heads/Tails Result', 'Heads/Tails Finalist', 'Heads/Tails Prize Money', 'Team Name Prize Money', 'Table Round Prize Money', 'Other Prize Money',
       'Quiz Prize Money', 'Total Prize Money', 'Prize Money Performance', 'Total Performance', 'Overall Grade'
     ];
 
@@ -1323,9 +1391,125 @@
       return Math.round(total);
     }
 
+    function renderPageChecklists() {
+      const hasText = id => (document.getElementById(id)?.value || '').trim().length > 0;
+      const hasNum = id => {
+        const raw = (document.getElementById(id)?.value || '').trim();
+        return raw !== '' && raw !== '-' && Number.isFinite(parseFloat(raw));
+      };
+      const hasPositiveNum = id => (parseFloat(document.getElementById(id)?.value) || 0) > 0;
+
+      const sections = [
+        {
+          id: 'checklist-prelim',
+          tab: 'prelim',
+          title: 'Setup',
+          items: [
+            { label: 'Date', done: hasText('form-date') },
+            { label: 'Team Name', done: hasText('form-team-name') },
+            { label: 'Team Members', done: hasText('form-members') },
+            { label: 'Table Round Theme', done: hasText('form-table-theme') },
+            { label: 'Music Round Theme', done: hasText('form-music-theme') },
+            { label: 'Wipeout Round Theme', done: hasText('form-wipeout-theme') },
+          ],
+        },
+        {
+          id: 'checklist-part1',
+          tab: 'part1',
+          title: 'Part 1',
+          items: [
+            { label: 'Round 1 Score', done: hasNum('form-r1') },
+            { label: 'Wipeout · Q1', done: formWipeoutState[0] !== '?' },
+            { label: 'Heads / Tails', done: hasText('form-ht-result') },
+          ],
+        },
+        {
+          id: 'checklist-part2',
+          tab: 'part2',
+          title: 'Part 2',
+          items: [
+            { label: 'Round 2 Score', done: hasNum('form-r2') },
+            { label: 'Wipeout · Q2', done: formWipeoutState[1] !== '?' },
+            { label: 'Table Round Total', done: hasPositiveNum('form-table-total') },
+            { label: 'Table Round Score', done: hasNum('form-table-score') && hasPositiveNum('form-table-total') },
+          ],
+        },
+        {
+          id: 'checklist-part3',
+          tab: 'part3',
+          title: 'Part 3',
+          items: [
+            { label: 'Round 3 Score', done: hasNum('form-r3') },
+            { label: 'Wipeout · Q3', done: formWipeoutState[2] !== '?' },
+          ],
+        },
+        {
+          id: 'checklist-part4',
+          tab: 'part4',
+          title: 'Part 4',
+          items: [
+            { label: 'Round 4 Score', done: hasNum('form-r4') },
+            { label: 'Wipeout · Q4', done: formWipeoutState[3] !== '?' },
+          ],
+        },
+      ];
+
+      sections.forEach(sec => {
+        const el = document.getElementById(sec.id);
+        if (!el) return;
+        const allDone = sec.items.every(item => item.done);
+        const listHtml = sec.items.map(item => `
+          <li class="flex items-center gap-2 text-sm font-bold transition-colors duration-200 ${item.done ? 'text-[#15803D]' : 'text-[#5C6066]'}">
+            ${item.done
+              ? '<svg class="w-4 h-4 shrink-0 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>'
+              : '<span class="w-4 h-4 shrink-0 inline-flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-[#CBD5E1]"></span></span>'}
+            <span>${escapeHtml(item.label)}</span>
+          </li>
+        `).join('');
+
+        el.innerHTML = `
+          <ul class="space-y-1.5">${listHtml}</ul>
+          ${allDone ? `<p class="text-sm font-extrabold text-[#15803D] pt-1">${escapeHtml(sec.title)} finished</p>` : ''}
+        `;
+      });
+
+      const reviewEl = document.getElementById('checklist-review');
+      if (reviewEl) {
+        const allSectionsDone = sections.every(sec => sec.items.every(item => item.done));
+        const reviewGroupsHtml = sections.map(sec => {
+          const allDone = sec.items.every(item => item.done);
+          const listHtml = sec.items.map(item => `
+            <li class="flex items-center gap-2 text-xs sm:text-sm font-bold transition-colors duration-200 ${item.done ? 'text-[#15803D]' : 'text-[#5C6066]'}">
+              ${item.done
+                ? '<svg class="w-4 h-4 shrink-0 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>'
+                : '<span class="w-4 h-4 shrink-0 inline-flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-[#CBD5E1]"></span></span>'}
+              <span>${escapeHtml(item.label)}</span>
+            </li>
+          `).join('');
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider ${allDone ? 'text-[#15803D]' : 'text-[#45494F]'}">${escapeHtml(sec.title)}</span>
+                ${allDone
+                  ? '<span class="text-[11px] font-extrabold text-[#15803D]">Finished</span>'
+                  : `<button type="button" onclick="switchTab('${sec.tab}', true)" class="text-[11px] font-extrabold text-[#2563EB] hover:underline cursor-pointer">Go →</button>`}
+              </div>
+              <ul class="space-y-1">${listHtml}</ul>
+            </div>
+          `;
+        }).join('');
+
+        reviewEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">${reviewGroupsHtml}</div>
+          ${allSectionsDone ? '<p class="text-sm font-extrabold text-[#15803D] pt-1">All sections finished</p>' : ''}
+        `;
+      }
+    }
+
     function updateDockProgress() {
       const pctEl = document.getElementById('dock-progress-pct');
       const barEl = document.getElementById('dock-progress-bar');
+      const reviewBadge = document.getElementById('checklist-review-badge');
       const pct = getCompletionPercent();
       const isComplete = pct >= 100;
 
@@ -1336,11 +1520,31 @@
           : 'bar-fill absolute inset-y-0 left-0 bg-[#DBEAFE]/80 pointer-events-none z-0';
       }
 
-      if (!pctEl) return;
-      pctEl.textContent = isComplete ? 'Ready!' : `${pct}%`;
-      pctEl.className = isComplete
-        ? 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 px-3 py-1 rounded-full bg-white/90 text-[#065F46] text-[11px] font-extrabold shadow-sm tabular-nums whitespace-nowrap pointer-events-none transition-all duration-300'
-        : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 px-2.5 py-1 rounded-full bg-white/85 text-[11px] font-extrabold text-[#45494F] shadow-sm tabular-nums whitespace-nowrap pointer-events-none transition-all duration-300';
+      if (pctEl) {
+        pctEl.textContent = isComplete ? 'Ready!' : `${pct}%`;
+        pctEl.className = isComplete
+          ? 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 px-3 py-1 rounded-full bg-white/90 text-[#065F46] text-[11px] font-extrabold shadow-sm tabular-nums whitespace-nowrap pointer-events-none transition-all duration-300'
+          : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 px-2.5 py-1 rounded-full bg-white/85 text-[11px] font-extrabold text-[#45494F] shadow-sm tabular-nums whitespace-nowrap pointer-events-none transition-all duration-300';
+      }
+
+      if (reviewBadge) {
+        reviewBadge.textContent = isComplete ? 'Ready!' : `${pct}%`;
+        reviewBadge.className = isComplete
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#ECEEF1] text-[#45494F]';
+      }
+
+      renderPageChecklists();
+    }
+
+    function toggleReviewChecklist() {
+      const acc = document.getElementById('checklist-review-accordion');
+      const chevron = document.getElementById('checklist-review-chevron');
+      const btn = document.querySelector('#checklist-review-card .bonus-toggle-btn');
+      if (!acc) return;
+      const isOpen = acc.classList.toggle('is-open');
+      if (chevron) chevron.classList.toggle('rotate-180', isOpen);
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
     function renderFloatingDock(tabId) {
@@ -1536,8 +1740,64 @@
       }
       membersInput.value = sortMembersAlpha(current).join(', ');
       renderQuickMemberChips();
+      renderHtFinalistChips();
       updateDockProgress();
       saveDraftToStorage();
+    }
+
+    function toggleHtFinalist(name) {
+      const finalistInput = document.getElementById('form-ht-finalist');
+      if (!finalistInput) return;
+      let current = normalizeMembersArray(finalistInput.value);
+      const target = getCleanMemberName(name).toLowerCase();
+      const idx = current.findIndex(m => getCleanMemberName(m).toLowerCase() === target);
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        current.push(name);
+      }
+      finalistInput.value = sortMembersAlpha(current).join(', ');
+      renderHtFinalistChips();
+      saveDraftToStorage();
+    }
+
+    function renderHtFinalistChips() {
+      const container = document.getElementById('ht-finalist-chips');
+      const membersInput = document.getElementById('form-members');
+      const finalistInput = document.getElementById('form-ht-finalist');
+      if (!container || !membersInput || !finalistInput) return;
+
+      const activeMembers = sortMembersAlpha(normalizeMembersArray(membersInput.value));
+      const activeLower = activeMembers.map(m => getCleanMemberName(m).toLowerCase());
+
+      // Automatically prune finalists who are no longer active members
+      let currentFinalists = normalizeMembersArray(finalistInput.value)
+        .filter(m => activeLower.includes(getCleanMemberName(m).toLowerCase()));
+      finalistInput.value = sortMembersAlpha(currentFinalists).join(', ');
+      const finalistLower = currentFinalists.map(m => getCleanMemberName(m).toLowerCase());
+
+      const htVal = (document.getElementById('form-ht-result')?.value || '').toUpperCase();
+      const isWinner = htVal.includes('!');
+      const isEliminated = htVal.includes('/') && !isWinner;
+
+      if (!activeMembers.length) {
+        const emptyCls = isWinner ? 'text-white/90' : isEliminated ? 'text-[#D6D3D1]' : 'text-[#92400E]/60';
+        container.innerHTML = `<span class="text-xs font-medium ${emptyCls}">Select team members in Setup first</span>`;
+        return;
+      }
+
+      container.innerHTML = activeMembers.map(name => {
+        const isSelected = finalistLower.includes(getCleanMemberName(name).toLowerCase());
+        const cls = isSelected
+          ? 'bg-[#B45309] text-white shadow-sm border border-[#92400E]'
+          : 'bg-white/90 text-[#92400E] hover:bg-[#FEF3C7] border border-[#FCD34D]';
+        return `
+          <button type="button" onclick="toggleHtFinalist('${name.replace(/'/g, "\\'")}')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all duration-200 ${cls}">
+            ${escapeHtml(name)}
+          </button>
+        `;
+      }).join('');
     }
 
     function addNewMember() {
@@ -1560,6 +1820,7 @@
 
       addInput.value = '';
       renderQuickMemberChips();
+      renderHtFinalistChips();
       updateDockProgress();
       saveDraftToStorage();
     }
@@ -1698,6 +1959,22 @@
       const cur = parseFloat(el.value) || 0;
       const next = Math.min(max, Math.max(min, +(cur + delta).toFixed(1)));
       el.value = next;
+
+      // Keep Bonus Marks Score <= Total in sync
+      const scoreMatch = id.match(/^form-bonus-score-([1-4])$/);
+      const totalMatch = id.match(/^form-bonus-total-([1-4])$/);
+      if (scoreMatch) {
+        const totalEl = document.getElementById(`form-bonus-total-${scoreMatch[1]}`);
+        if (totalEl && next > (parseFloat(totalEl.value) || 0)) {
+          totalEl.value = next;
+        }
+      } else if (totalMatch) {
+        const scoreEl = document.getElementById(`form-bonus-score-${totalMatch[1]}`);
+        if (scoreEl && next < (parseFloat(scoreEl.value) || 0)) {
+          scoreEl.value = next;
+        }
+      }
+
       recalcFormMetrics();
     }
 
@@ -1870,7 +2147,7 @@
       const barColorClass = hasWrong
         ? 'bg-[#6B3232]'
         : allCorrect
-          ? 'bg-[#DC2626]'
+          ? 'bg-gradient-to-br from-[#F87171] via-[#EF4444] to-[#B91C1C]'
           : 'bg-[#FCA5A5]';
       const rowBgClass = hasWrong ? 'bg-[#4A2525]' : 'bg-[#FEF2F2]';
       const useLightText = allCorrect || hasWrong;
@@ -1946,8 +2223,70 @@
     function renderCoinTrail(popLast = false) {
       const container = document.getElementById('ht-coin-trail');
       const input = document.getElementById('form-ht-result');
+      const card = document.getElementById('ht-card');
+      const title = document.getElementById('ht-card-title');
+      const icon = document.getElementById('ht-card-icon');
+      const finalistLabel = document.getElementById('ht-finalist-label');
+      const headsBtn = document.getElementById('ht-heads-btn');
+      const tailsBtn = document.getElementById('ht-tails-btn');
+      const slashBtn = document.getElementById('ht-eliminator-btn');
+      const winnerBtn = document.getElementById('ht-winner-btn');
+      const statusEl = document.getElementById('ht-status-text');
       if (!container || !input) return;
-      const val = (input.value || '').toUpperCase().replace(/[^HT]/g, '');
+
+      const val = (input.value || '').toUpperCase().replace(/[^HT/!]/g, '');
+      const hasSlash = val.includes('/');
+      const isWinner = val.includes('!');
+      const isEliminated = hasSlash && !isWinner;
+
+      if (card) {
+        if (isWinner) {
+          card.className = 'relative overflow-hidden card-shimmer-100 bg-gradient-to-br from-[#FDE047] via-[#F59E0B] to-[#D97706] border border-[#B45309] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(217,119,6,0.28)] transition-colors duration-300';
+        } else if (isEliminated) {
+          card.className = 'relative overflow-hidden bg-[#453D36] border border-[#2F2924] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(47,41,36,0.28)] transition-colors duration-300';
+        } else {
+          card.className = 'relative overflow-hidden bg-[#FFFBEB] border border-[#FDE68A] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(217,119,6,0.12)] transition-colors duration-300';
+        }
+      }
+      if (title) {
+        title.className = `text-sm sm:text-base font-extrabold transition-colors duration-200 ${isWinner ? 'text-white' : isEliminated ? 'text-[#E7E5E4]' : 'text-[#B45309]'}`;
+      }
+      if (icon) {
+        icon.className = `w-6 h-6 transition-colors duration-200 ${isWinner ? 'text-white' : isEliminated ? 'text-[#A8A29E]' : 'text-[#D97706]'}`;
+      }
+      if (finalistLabel) {
+        finalistLabel.className = `block text-[11px] font-extrabold uppercase tracking-wider transition-colors duration-200 ${
+          isWinner ? 'text-white/95' : isEliminated ? 'text-[#E7E5E4]' : 'text-[#92400E]/80'
+        }`;
+      }
+      renderHtFinalistChips();
+      if (headsBtn) {
+        headsBtn.disabled = isWinner;
+        headsBtn.classList.toggle('opacity-50', isWinner);
+        headsBtn.classList.toggle('cursor-not-allowed', isWinner);
+        headsBtn.classList.toggle('cursor-pointer', !isWinner);
+      }
+      if (tailsBtn) {
+        tailsBtn.disabled = isWinner;
+        tailsBtn.classList.toggle('opacity-50', isWinner);
+        tailsBtn.classList.toggle('cursor-not-allowed', isWinner);
+        tailsBtn.classList.toggle('cursor-pointer', !isWinner);
+      }
+      if (slashBtn) {
+        const disableSlash = hasSlash || isWinner;
+        slashBtn.disabled = disableSlash;
+        slashBtn.className = disableSlash
+          ? 'inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#E5E7EB] text-[#9CA3AF] border border-[#D1D5DB] cursor-not-allowed opacity-70'
+          : 'inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#F43F5E] to-[#DC2626] hover:brightness-105 text-white border border-[#B91C1C] shadow-sm cursor-pointer';
+      }
+      if (winnerBtn) {
+        const disableWinner = hasSlash || isWinner;
+        winnerBtn.disabled = disableWinner;
+        winnerBtn.className = disableWinner
+          ? 'inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#E5E7EB] text-[#9CA3AF] border border-[#D1D5DB] cursor-not-allowed opacity-70'
+          : 'inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-br from-[#22C55E] to-[#15803D] hover:brightness-105 text-white border border-[#166534] shadow-sm cursor-pointer';
+      }
+
       if (!val.length) {
         container.innerHTML = `
           <div class="w-full flex flex-col items-center gap-2">
@@ -1957,15 +2296,24 @@
             </span>
           </div>
         `;
+        if (statusEl) statusEl.innerHTML = '';
         return;
       }
-      const n = val.length;
-      const denom = Math.pow(2, n);
+      const flipCount = val.replace(/[\/!]/g, '').length;
+      const denom = Math.pow(2, flipCount);
       const pct = (100 / denom);
-      const pctStr = pct >= 1 ? `${pct.toFixed(1).replace(/\.0$/, '')}%` : `${pct.toFixed(2)}%`;
+      const pctStr = flipCount === 0
+        ? '—'
+        : (pct >= 1 ? `${pct.toFixed(1).replace(/\.0$/, '')}%` : `${pct.toFixed(2)}%`);
       const chars = val.split('');
       const coinsHtml = chars.map((ch, idx) => {
         const popCls = popLast && idx === chars.length - 1 ? ' score-pop' : '';
+        if (ch === '/') {
+          return `<span class="inline-flex items-center justify-center px-1 text-xl font-black text-[#E11D48] leading-none select-none${popCls}" aria-label="Eliminator slash">/</span>`;
+        }
+        if (ch === '!') {
+          return `<span class="w-8 h-8 inline-flex items-center justify-center text-[#16A34A]${popCls}" aria-label="Winner"><svg class="w-7 h-7 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" /></svg></span>`;
+        }
         return ch === 'H'
           ? `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[#422006] text-xs font-extrabold inline-flex items-center justify-center shadow-sm${popCls}">H</span>`
           : `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] text-white text-xs font-extrabold inline-flex items-center justify-center shadow-sm${popCls}">T</span>`;
@@ -1974,10 +2322,19 @@
         <div class="w-full flex flex-col items-center gap-2">
           <div class="flex flex-wrap items-center justify-center gap-2">${coinsHtml}</div>
           <span class="text-[16px] font-bold text-[#92400E]/80 tabular-nums">
-            Odds: 1 in ${denom.toLocaleString()} (${pctStr})
+            ${flipCount === 0 ? 'Odds: —' : `Odds: 1 in ${denom.toLocaleString()} (${pctStr})`}
           </span>
         </div>
       `;
+      if (statusEl) {
+        if (isWinner) {
+          statusEl.innerHTML = `<span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Winner!</span>`;
+        } else if (isEliminated) {
+          statusEl.innerHTML = `<span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F5F4]">Eliminated!</span>`;
+        } else {
+          statusEl.innerHTML = '';
+        }
+      }
     }
 
     function renderLedgerTable() {
@@ -2026,12 +2383,12 @@
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#15803D]">Prize Money</p>
                 <p class="text-[11px] font-semibold text-[#166534] truncate">${escapeHtml(getPrizeWonList(row))}</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-[#16A34A] text-white text-sm font-extrabold tabular-nums shrink-0">$${row[31]}</span>
+              <span class="px-3 py-1 rounded-full bg-[#16A34A] text-white text-sm font-extrabold tabular-nums shrink-0">$${row[32]}</span>
             </div>
           </div>
           <div class="bg-gradient-to-br from-[#2563EB] via-[#7C3AED] to-[#EC4899] text-white px-5 py-3 flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-white/90">Total Performance</span>
-            <span class="text-sm font-extrabold tabular-nums">${row[33]} · ${escapeHtml(row[34])}</span>
+            <span class="text-sm font-extrabold tabular-nums">${row[34]} · ${escapeHtml(row[35])}</span>
           </div>
         </article>
       `).join('');
@@ -2114,7 +2471,7 @@
       'form-bonus-score-3', 'form-bonus-total-3',
       'form-bonus-score-4', 'form-bonus-total-4',
       'form-table-score', 'form-table-total',
-      'form-ht-result',
+      'form-ht-result', 'form-ht-finalist',
       'form-prize-ht', 'form-prize-team', 'form-prize-table', 'form-prize-other', 'form-prize-quiz'
     ];
 
@@ -2194,6 +2551,7 @@
       setVal('form-table-score', 0);
       setVal('form-table-total', 0);
       setVal('form-ht-result', '');
+      setVal('form-ht-finalist', '');
       setVal('form-prize-ht', 0);
       setVal('form-prize-team', 0);
       setVal('form-prize-table', 0);
@@ -2201,6 +2559,7 @@
       setVal('form-prize-quiz', 0);
       formWipeoutState = ['?', '?', '?', '?'];
       renderQuickMemberChips();
+      renderHtFinalistChips();
       renderFormWipeoutToggles();
       renderCoinTrail();
       recalcFormMetrics();
@@ -2297,7 +2656,12 @@
     function appendCoinFlip(side) {
       const input = document.getElementById('form-ht-result');
       if (!input) return;
-      input.value = (input.value || '') + (side === 'H' ? 'H' : 'T');
+      const cur = input.value || '';
+      const char = side === 'H' ? 'H' : side === 'T' ? 'T' : side === '!' ? '!' : '/';
+      if (char === '/' && (cur.includes('/') || cur.includes('!'))) return;
+      if (char === '!' && (cur.includes('/') || cur.includes('!'))) return;
+      if ((char === 'H' || char === 'T') && cur.includes('!')) return;
+      input.value = cur + char;
       renderCoinTrail(true);
       recalcFormMetrics();
     }
@@ -2330,10 +2694,10 @@
 
       // Round 1–4 progress bars, contrast, and ratings
       const roundThemes = {
-        r1: { label: 'text-[#1D4ED8]', val: 'text-[#1E3A8A]', bar: 'bg-[#93C5FD]', barFull: 'bg-[#1D4ED8]' },
-        r2: { label: 'text-[#15803D]', val: 'text-[#14532D]', bar: 'bg-[#86EFAC]', barFull: 'bg-[#15803D]' },
-        r3: { label: 'text-[#A16207]', val: 'text-[#713F12]', bar: 'bg-[#FEF08A]', barFull: 'bg-[#EAB308]' },
-        r4: { label: 'text-[#C2410C]', val: 'text-[#7C2D12]', bar: 'bg-[#FDBA74]', barFull: 'bg-[#C2410C]' },
+        r1: { label: 'text-[#1D4ED8]', val: 'text-[#1E3A8A]', bar: 'bg-[#93C5FD]', barFull: 'bg-gradient-to-br from-[#60A5FA] via-[#3B82F6] to-[#1D4ED8]' },
+        r2: { label: 'text-[#15803D]', val: 'text-[#14532D]', bar: 'bg-[#86EFAC]', barFull: 'bg-gradient-to-br from-[#4ADE80] via-[#22C55E] to-[#15803D]' },
+        r3: { label: 'text-[#A16207]', val: 'text-[#713F12]', bar: 'bg-[#FEF08A]', barFull: 'bg-gradient-to-br from-[#FDE047] via-[#F59E0B] to-[#D97706]' },
+        r4: { label: 'text-[#C2410C]', val: 'text-[#7C2D12]', bar: 'bg-[#FDBA74]', barFull: 'bg-gradient-to-br from-[#FB923C] via-[#F97316] to-[#C2410C]' },
       };
 
       let roundsSum = 0;
@@ -2457,7 +2821,7 @@
       }
       if (tBar) {
         tBar.style.width = `${Math.min(100, tablePct)}%`;
-        tBar.className = `bar-fill absolute inset-y-0 left-0 pointer-events-none ${isTableFull ? 'bg-[#9333EA]' : 'bg-[#E9D5FF]/70'}`;
+        tBar.className = `bar-fill absolute inset-y-0 left-0 pointer-events-none ${isTableFull ? 'bg-gradient-to-br from-[#C084FC] via-[#A855F7] to-[#7E22CE]' : 'bg-[#E9D5FF]/70'}`;
       }
       if (tLabel) {
         tLabel.className = `text-sm sm:text-base font-extrabold transition-colors duration-200 ${isTableFull ? 'text-white' : 'text-[#7E22CE]'}`;
@@ -2486,7 +2850,10 @@
       const prizeTotalDisplay = document.getElementById('prize-total-display');
       if (prizeCard) {
         prizeCard.classList.toggle('card-shimmer-100', hasPrize);
-        prizeCard.classList.toggle('bg-[#16A34A]', hasPrize);
+        prizeCard.classList.toggle('bg-gradient-to-br', hasPrize);
+        prizeCard.classList.toggle('from-[#4ADE80]', hasPrize);
+        prizeCard.classList.toggle('via-[#22C55E]', hasPrize);
+        prizeCard.classList.toggle('to-[#15803D]', hasPrize);
         prizeCard.classList.toggle('border-[#15803D]', hasPrize);
         prizeCard.classList.toggle('bg-[#F0FDF4]', !hasPrize);
         prizeCard.classList.toggle('border-[#BBF7D0]', !hasPrize);
@@ -2551,14 +2918,22 @@
 
       const htTrail = document.getElementById('sum-ht-trail');
       if (htTrail) {
-        const htVal = getVal('form-ht-result').toUpperCase().replace(/[^HT]/g, '');
+        const htVal = getVal('form-ht-result').toUpperCase().replace(/[^HT/!]/g, '');
         htTrail.innerHTML = htVal.length
-          ? htVal.split('').map(ch => ch === 'H'
-              ? '<span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[#422006] text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm">H</span>'
-              : '<span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] text-white text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm">T</span>'
-            ).join('')
+          ? htVal.split('').map(ch => {
+              if (ch === '/') {
+                return '<span class="px-0.5 text-base font-black text-[#E11D48] leading-none">/</span>';
+              }
+              if (ch === '!') {
+                return '<span class="w-6 h-6 inline-flex items-center justify-center text-[#16A34A]" aria-label="Winner"><svg class="w-5 h-5 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" /></svg></span>';
+              }
+              return ch === 'H'
+                ? '<span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[#422006] text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm">H</span>'
+                : '<span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#2563EB] text-white text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm">T</span>';
+            }).join('')
           : '<span class="text-xs font-medium text-[#92400E]/70">No flips recorded</span>';
       }
+      setText('sum-ht-finalist', getVal('form-ht-finalist') || '—');
 
       setText('sum-prize-ht', `$${getNum('form-prize-ht')}`);
       setText('sum-prize-team', `$${getNum('form-prize-team')}`);
@@ -2603,6 +2978,7 @@
         calcState.tablePerf,
         calcState.tableGrade,
         getVal('form-ht-result'),
+        getVal('form-ht-finalist'),
         getNum('form-prize-ht'),
         getNum('form-prize-team'),
         getNum('form-prize-table'),
@@ -2617,11 +2993,11 @@
 
     function getPrizeWonList(row) {
       const items = [];
-      if (Number(row[26]) > 0) items.push(`H/T $${row[26]}`);
-      if (Number(row[27]) > 0) items.push(`Team $${row[27]}`);
-      if (Number(row[28]) > 0) items.push(`Table $${row[28]}`);
-      if (Number(row[29]) > 0) items.push(`Other $${row[29]}`);
-      if (Number(row[30]) > 0) items.push(`Quiz $${row[30]}`);
+      if (Number(row[27]) > 0) items.push(`H/T $${row[27]}`);
+      if (Number(row[28]) > 0) items.push(`Team $${row[28]}`);
+      if (Number(row[29]) > 0) items.push(`Table $${row[29]}`);
+      if (Number(row[30]) > 0) items.push(`Other $${row[30]}`);
+      if (Number(row[31]) > 0) items.push(`Quiz $${row[31]}`);
       return items.length ? items.join(' · ') : 'No prize money';
     }
 
@@ -2630,12 +3006,11 @@
       if (!container || !row) return;
 
       const prizeChips = [];
-      if (Number(row[26]) > 0) prizeChips.push(`H/T: $${row[26]}`);
-      if (Number(row[27]) > 0) prizeChips.push(`TEAM: $${row[27]}`);
-      if (Number(row[28]) > 0) prizeChips.push(`TABLE: $${row[28]}`);
-      if (Number(row[29]) > 0) prizeChips.push(`OTHER: $${row[29]}`);
-      if (Number(row[30]) > 0) prizeChips.push(`QUIZ: $${row[30]}`);
-
+      if (Number(row[27]) > 0) prizeChips.push(`H/T: $${row[27]}`);
+      if (Number(row[28]) > 0) prizeChips.push(`TEAM: $${row[28]}`);
+      if (Number(row[29]) > 0) prizeChips.push(`TABLE: $${row[29]}`);
+      if (Number(row[30]) > 0) prizeChips.push(`OTHER: $${row[30]}`);
+      if (Number(row[31]) > 0) prizeChips.push(`QUIZ: $${row[31]}`);
       const chipCls = 'px-2 py-0.5 border border-[#1C1814]/40 text-[10px] font-bold uppercase tracking-wider text-[#1C1814] tabular-nums';
 
       container.className = 'max-w-sm mx-auto bg-[#FAF6EC] text-[#1C1814] border-2 border-[#1C1814] p-5 sm:p-6 shadow-md text-left space-y-4';
@@ -2662,7 +3037,7 @@
         <section class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#57534E]">Prize Money</span>
-            <span class="summary-serif text-3xl font-bold tracking-tighter tabular-nums">$${row[31]}</span>
+            <span class="summary-serif text-3xl font-bold tracking-tighter tabular-nums">$${row[32]}</span>
           </div>
           ${prizeChips.length ? `<div class="flex flex-wrap gap-1.5">${prizeChips.map(c => `<span class="${chipCls}">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
         </section>
@@ -2680,6 +3055,7 @@
       }
       loadDraftFromStorage();
       renderQuickMemberChips();
+      renderHtFinalistChips();
       renderFormWipeoutToggles();
       renderCoinTrail();
       const dateEl = document.getElementById('form-date');
